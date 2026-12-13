@@ -45,7 +45,8 @@ h2{font-size:clamp(28px,5vw,40px);color:var(--vio);margin-bottom:10px}
 .mapwrap{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px;align-items:start}
 @media(max-width:720px){.mapwrap{grid-template-columns:minmax(0,1fr)}}
 .mapbox{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:12px;align-items:stretch}
-.floors{position:relative;aspect-ratio:300/380;background:light-dark(#fff,#1f1230);border:var(--bd);box-shadow:var(--sh);border-radius:22px;overflow:hidden}
+/* pas d'aspect-ratio : Safari iOS réduit le bloc dans la grille */
+.floors{position:relative;width:100%;height:0;padding-bottom:126.67%;align-self:start;background:light-dark(#fff,#1f1230);border:var(--bd);box-shadow:var(--sh);border-radius:22px;overflow:hidden}
 .floors svg{position:absolute;inset:0;width:100%;height:100%;display:block;transition:transform .65s cubic-bezier(.25,1.35,.4,1),opacity .45s,filter .45s}
 #f-1er{transform:translateY(-105%) scale(.9);opacity:0;filter:blur(6px)}
 .up #f-1er{transform:none;opacity:1;filter:none}
