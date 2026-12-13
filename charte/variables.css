@@ -1,0 +1,20 @@
+/* Charte Marsupil'asso v1 — variables à reprendre telles quelles (source : charte/tokens.json) */
+@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap");
+:root {
+  --surface:#fffbef; --surface-raised:#ffffff; --ink:#241530; --ink-muted:#5e5068; --line:#e6dcc6;
+  --jaune:#ffd21f; --jaune-ombre:#ffb020; --jaune-soft:#fff3c4; --on-jaune:#241530;
+  --violet-vif:#7b3fbf; --violet:#5b2a86; --violet-deep:#36154f; --violet-soft:#ece2f7; --on-violet:#ffffff;
+  --liane-clair:#7ed957; --liane:#3fae5a; --liane-fonce:#1f5a3a;
+  --jungle:#2f7d4f; --alerte:#b3261e; --focus:#5b2a86;
+  --font-display:Fredoka,"Baloo 2",system-ui,sans-serif; --font-sans:Nunito,system-ui,sans-serif;
+  --space-1:4px; --space-2:8px; --space-3:16px; --space-4:24px; --space-5:40px; --space-6:64px; --trait:3px;
+  --radius-sm:8px; --radius-md:16px; --radius-lg:28px; --radius-pill:999px;
+  --shadow-bd:4px 5px 0 #36154f; --shadow-soft:0 8px 24px rgba(46,18,71,.12);
+}
+/* Thème « soirée » pour les pages QR de l'événement */
+[data-theme="sombre"] {
+  --surface:#1c1027; --surface-raised:#2a1a3a; --ink:#fbf5e6; --ink-muted:#c9bcd6; --line:#3d2a50;
+  --jaune-soft:#3a2f12; --on-jaune:#1c1027; --violet-vif:#9b62dd; --violet:#c6a4ec; --violet-deep:#120a1a;
+  --violet-soft:#3a2154; --on-violet:#1c1027; --liane-fonce:#174a2f; --jungle:#6fd19a; --alerte:#ff8a80; --focus:#ffd21f;
+  --shadow-bd:4px 5px 0 #000000;
+}

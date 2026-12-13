@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Espace membres · Marsupil'asso</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../charte/variables.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="entete taches">
+    <div class="barre">
+      <a class="logo" href="index.html">Marsupil<span>'</span>asso</a>
+      <nav aria-label="Navigation principale">
+        <ul>
+          <li><a href="index.html"><span class="ic" aria-hidden="true">🏠</span><span>Espace BDE</span></a></li>
+          <li><a href="annuaire.html"><span class="ic" aria-hidden="true">👥</span><span>Annuaire</span></a></li>
+          <li><a href="drives.html" aria-current="page"><span class="ic" aria-hidden="true">🔒</span><span>Membres</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <h1>🔒 Espace membres</h1>
+    <p class="chapeau">Réservé aux membres de la liste.</p>
+
+    <form id="verrou" class="carte jaune verrou" autocomplete="off">
+      <div class="icone" aria-hidden="true">🔑</div>
+      <label for="code"><h3>Code de la liste</h3></label>
+      <input id="code" type="password" inputmode="text" autocapitalize="none" placeholder="Entre le code" required>
+      <button type="submit">Entrer</button>
+      <p id="erreur" class="erreur" role="alert" hidden>Mauvais code, réessaie 🐾</p>
+    </form>
+
+    <div id="contenu" hidden>
+      <div id="dernier-cr" class="grille"></div>
+      <h2>📚 Drive de cours</h2>
+      <div id="drives-cours" class="grille"></div>
+      <h2>🗂️ Drive du BDE</h2>
+      <div id="drives-bde" class="grille"></div>
+      <h2>👥 Annuaire</h2>
+      <div class="grille"><a class="carte jaune" href="annuaire.html"><div class="icone" aria-hidden="true">👥</div><h3>Annuaire</h3><p>Membres de la liste et contacts prestataires.</p><span class="lien">Ouvrir →</span></a></div>
+      <p class="hypothese"><strong>Rappel :</strong> Google Drive redemande ton compte Google à l'ouverture. Seuls les comptes ajoutés au dossier peuvent le voir.</p>
+      <button id="sortir" class="secondaire" type="button">Se déconnecter</button>
+    </div>
+  </main>
+  <footer>Marsupil'asso · liste BDE · site en construction 🐾</footer>
+  <script src="js/config.js"></script>
+  <script src="js/commun.js"></script>
+  <script src="js/coffre.js"></script>
+  <script src="js/verrou.js"></script>
+  <script>
+    Verrou.ouvrir((d) => {
+      document.getElementById("dernier-cr").innerHTML = carteLien(Verrou.lienDernierCR(d), "violet cr");
+      document.getElementById("drives-cours").innerHTML = (d.cours || []).map((x) => carteLien(x, "jaune")).join("");
+      document.getElementById("drives-bde").innerHTML = (d.bde || []).map((x) => carteLien(x, "violet")).join("");
+    });
+  </script>
+</body>
+</html>

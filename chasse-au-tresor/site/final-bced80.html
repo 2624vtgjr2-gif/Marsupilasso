@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Le trésor · Chasse au trésor · Direction Palombie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="asso">Soirée Libre L1 · Direction Palombie<br>lun. 18 janv.</div>
+    <div class="icone">💰</div>
+    <h1>Le trésor</h1>
+    <div class="progress"><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="here"></span></div>
+  </header>
+  <div class="card"><p>Vous êtes devant le coffre ! Entrez le mot secret formé par les lettres récoltées pour l&#x27;ouvrir.</p></div>
+  <div class="card" id="form">
+    <h2>🔒 Le coffre</h2>
+    <input type="text" id="mot" maxlength="20" autocomplete="off" placeholder="?????">
+    <button onclick="ouvrir()">Ouvrir le coffre</button>
+    <div class="erreur" id="err"></div>
+  </div>
+  <div class="card victoire" id="win"><div class="coffre">🏆</div><h2>Bravo !</h2><p>HOUBA HOUBA ! Vous avez trouvé le trésor. Montrez cet écran à un membre du BDE pour récupérer votre récompense.</p></div>
+  <button onclick="indice()">Besoin d'un indice ?</button>
+  <div class="indice-txt" id="indice">💡 Les lettres, dans l&#x27;ordre des étapes, forment le cri du Marsupilami.</div>
+  <div class="collecte" id="collecte"></div>
+  <footer>Chasse au trésor de la Marsupil'asso · ne partagez pas les QR codes, c'est de la triche&nbsp;!</footer>
+</div>
+<script>
+const NB = 5;
+const KEY = "marsu-chasse";
+const st = JSON.parse(localStorage.getItem(KEY) || "{}");
+function ouvrir() {
+  const v = document.getElementById("mot").value.trim().toUpperCase();
+  if (btoa(v.split("").reverse().join("")) === "QUJVT0g=") {
+    document.getElementById("form").style.display = "none";
+    document.getElementById("win").classList.add("show");
+  } else {
+    document.getElementById("err").textContent = "Raté ! Le coffre reste fermé…";
+  }
+}
+const lettres = Object.keys(st).sort().map(k => st[k]).join("");
+const c = document.getElementById("collecte");
+if (c) c.innerHTML = lettres ? "Lettres récoltées : <b>" + lettres + "</b>" : "";
+function indice() { document.getElementById("indice").classList.add("show"); }
+</script>
+</body>
+</html>

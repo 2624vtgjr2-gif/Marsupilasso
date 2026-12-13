@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Le départ · Chasse au trésor · Direction Palombie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="asso">Soirée Libre L1 · Direction Palombie<br>lun. 18 janv.</div>
+    <div class="icone">🌴</div>
+    <h1>Le départ</h1>
+    <div class="progress"><span class="here"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+  </header>
+  <div class="card"><p>Bienvenue dans la Soirée Libre L1 Direction Palombie ! Le trésor de la Marsupil&#x27;asso est caché quelque part dans l&#x27;école. À chaque étape, scannez le QR code, récupérez une lettre et résolvez l&#x27;énigme pour trouver la suivante. Notez bien chaque lettre : à la fin, il faudra le mot secret.</p></div>
+  
+  <div class="card enigme"><h2>🧩 Énigme</h2><p>Ici on fait la queue pour un verre ou un snack, et la buvette reste ouverte toute la soirée. Où suis-je ?</p></div>
+  <button onclick="indice()">Besoin d'un indice ?</button>
+  <div class="indice-txt" id="indice">💡 Direction la Kfet, au rez-de-chaussée.</div>
+  <div class="collecte" id="collecte"></div>
+  <footer>Chasse au trésor de la Marsupil'asso · ne partagez pas les QR codes, c'est de la triche&nbsp;!</footer>
+</div>
+<script>
+const NB = 5;
+const KEY = "marsu-chasse";
+const st = JSON.parse(localStorage.getItem(KEY) || "{}");
+
+const lettres = Object.keys(st).sort().map(k => st[k]).join("");
+const c = document.getElementById("collecte");
+if (c) c.innerHTML = lettres ? "Lettres récoltées : <b>" + lettres + "</b>" : "";
+function indice() { document.getElementById("indice").classList.add("show"); }
+</script>
+</body>
+</html>

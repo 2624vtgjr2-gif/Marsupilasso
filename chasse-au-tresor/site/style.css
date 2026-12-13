@@ -1,0 +1,96 @@
+/* Aligné sur charte/variables.css (v1) — Charte provisoire Marsupil'asso : jaune + violet, taches noires façon pelage */
+:root {
+  --jaune: #FFD21F;
+  --jaune-clair: #FFF3B0;
+  --violet: #5B2A86;
+  --violet-fonce: #36154f;
+  --noir: #1B1222;
+  --blanc: #FFFDF5;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font-family: Nunito, system-ui, sans-serif;
+  color: var(--noir);
+  background: var(--violet);
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(255,255,255,.06) 0 40px, transparent 41px),
+    radial-gradient(circle at 80% 70%, rgba(255,255,255,.05) 0 60px, transparent 61px);
+  min-height: 100vh;
+  padding: 20px 16px 40px;
+  line-height: 1.45;
+}
+.wrap { max-width: 520px; margin: 0 auto; }
+
+header { text-align: center; color: var(--jaune); margin-bottom: 18px; }
+header .asso { font-size: 14px; letter-spacing: .12em; text-transform: uppercase; opacity: .85; }
+header h1 { margin: 4px 0 0; font-size: 34px; line-height: 1.1; text-shadow: 3px 3px 0 var(--violet-fonce); }
+
+/* Barre de progression en taches */
+.progress { display: flex; justify-content: center; gap: 8px; margin: 14px 0 0; }
+.progress span {
+  width: 14px; height: 14px; border-radius: 50%;
+  background: rgba(255,210,31,.25); border: 2px solid var(--jaune);
+}
+.progress span.done { background: var(--jaune); }
+.progress span.here { background: var(--jaune); box-shadow: 0 0 0 4px rgba(255,210,31,.35); }
+
+/* Carte jaune tachetée */
+.card {
+  position: relative; overflow: hidden;
+  background: var(--jaune);
+  border-radius: 22px;
+  padding: 22px 20px;
+  margin-bottom: 16px;
+  border: 3px solid #36154f;
+  box-shadow: 4px 5px 0 #36154f;
+}
+.card::before, .card::after {
+  content: ""; position: absolute; border-radius: 50%; background: var(--noir); opacity: .9;
+}
+.card::before { width: 26px; height: 20px; top: -6px; right: 30px; transform: rotate(20deg); }
+.card::after  { width: 16px; height: 13px; bottom: 12px; right: -4px; transform: rotate(-15deg); }
+.card h2 { margin: 0 0 8px; font-size: 20px; color: var(--violet); }
+.card p { margin: 0; }
+
+.lettre {
+  text-align: center; background: var(--blanc); border: 4px dashed var(--violet);
+}
+.lettre .big {
+  font-size: 92px; line-height: 1; font-weight: 800; color: var(--violet);
+  text-shadow: 4px 4px 0 var(--jaune);
+}
+.lettre small { display: block; margin-top: 6px; color: var(--violet-fonce); }
+
+.enigme p { font-size: 19px; font-style: italic; }
+
+button, .btn {
+  display: block; width: 100%;
+  font: inherit; font-size: 17px; font-weight: 700;
+  padding: 14px; border-radius: 14px; border: 3px solid var(--jaune);
+  background: var(--violet-fonce); color: var(--jaune); cursor: pointer;
+}
+button:active { transform: translateY(2px); }
+.indice-txt { display: none; margin-top: 12px; color: var(--jaune-clair); text-align: center; font-size: 17px; }
+.indice-txt.show { display: block; }
+
+.collecte { text-align: center; color: var(--jaune-clair); margin-top: 18px; font-size: 15px; }
+.collecte b { letter-spacing: .3em; color: var(--jaune); font-size: 20px; }
+
+/* Page finale */
+input[type=text] {
+  width: 100%; font: inherit; font-size: 26px; text-align: center; letter-spacing: .3em;
+  text-transform: uppercase; padding: 12px; border-radius: 14px;
+  border: 3px solid var(--violet); margin-bottom: 12px; background: var(--blanc);
+}
+.erreur { color: #B00020; text-align: center; min-height: 1.4em; margin-top: 8px; font-weight: 700; }
+.victoire { display: none; text-align: center; }
+.victoire.show { display: block; animation: pop .5s ease-out; }
+.victoire .coffre { font-size: 80px; }
+@keyframes pop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+footer { text-align: center; color: rgba(255,243,176,.6); font-size: 12px; margin-top: 26px; }
+header .icone { font-size: 64px; line-height: 1; margin: 8px 0 4px; filter: drop-shadow(3px 3px 0 var(--violet-fonce)); }
+
+h1, h2, .big, button, .btn, .tag { font-family: Fredoka, "Baloo 2", system-ui, sans-serif; }
+button { box-shadow: 4px 5px 0 #120a1a; }

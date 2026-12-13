@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Étape 4 · Chasse au trésor · Direction Palombie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="asso">Soirée Libre L1 · Direction Palombie<br>lun. 18 janv.</div>
+    <div class="icone">💻</div>
+    <h1>Étape 4</h1>
+    <div class="progress"><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="here"></span><span class=""></span><span class=""></span></div>
+  </header>
+  <div class="card"><p>Accès autorisé. Plus qu&#x27;une étape avant le coffre !</p></div>
+  <div class="card lettre"><h2>Votre lettre</h2><div class="big">B</div>
+  <small>Notez-la bien, c'est la lettre n°4 sur 5</small></div>
+  <div class="card enigme"><h2>🧩 Énigme</h2><p>Peintre espagnol, il a rempli ses toiles de soleil, de plages et de lumière. Sa salle est voisine, au 1er étage. Où suis-je ?</p></div>
+  <button onclick="indice()">Besoin d'un indice ?</button>
+  <div class="indice-txt" id="indice">💡 Joaquín Sorolla : la salle Sorolla, au 1er étage.</div>
+  <div class="collecte" id="collecte"></div>
+  <footer>Chasse au trésor de la Marsupil'asso · ne partagez pas les QR codes, c'est de la triche&nbsp;!</footer>
+</div>
+<script>
+const NB = 5;
+const KEY = "marsu-chasse";
+const st = JSON.parse(localStorage.getItem(KEY) || "{}");
+st["04"] = "B"; localStorage.setItem(KEY, JSON.stringify(st));
+const lettres = Object.keys(st).sort().map(k => st[k]).join("");
+const c = document.getElementById("collecte");
+if (c) c.innerHTML = lettres ? "Lettres récoltées : <b>" + lettres + "</b>" : "";
+function indice() { document.getElementById("indice").classList.add("show"); }
+</script>
+</body>
+</html>

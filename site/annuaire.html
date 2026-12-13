@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Annuaire · Marsupil'asso</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../charte/variables.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="entete taches">
+    <div class="barre">
+      <a class="logo" href="index.html">Marsupil<span>'</span>asso</a>
+      <nav aria-label="Navigation principale">
+        <ul>
+          <li><a href="index.html"><span class="ic" aria-hidden="true">🏠</span><span>Espace BDE</span></a></li>
+          <li><a href="annuaire.html" aria-current="page"><span class="ic" aria-hidden="true">👥</span><span>Annuaire</span></a></li>
+          <li><a href="drives.html"><span class="ic" aria-hidden="true">🔒</span><span>Membres</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <h1>👥 Annuaire</h1>
+    <p class="chapeau">Réservé aux membres de la liste.</p>
+
+    <form id="verrou" class="carte jaune verrou" autocomplete="off">
+      <div class="icone" aria-hidden="true">🔑</div>
+      <label for="code"><h3>Code de la liste</h3></label>
+      <input id="code" type="password" autocapitalize="none" placeholder="Entre le code" required>
+      <button type="submit">Entrer</button>
+      <p id="erreur" class="erreur" role="alert" hidden>Mauvais code, réessaie 🐾</p>
+    </form>
+
+    <div id="contenu" hidden>
+      <div class="onglets" role="tablist">
+        <button role="tab" id="onglet-membres" aria-selected="true" aria-controls="vue-membres">🐾 Membres</button>
+        <button role="tab" id="onglet-contacts" aria-selected="false" aria-controls="vue-contacts">📇 Contacts</button>
+      </div>
+      <div class="outils">
+        <input id="recherche" type="search" placeholder="Chercher un nom, un rôle, un prestataire…" aria-label="Rechercher">
+      </div>
+      <div id="filtre" class="puces" role="group" aria-label="Filtrer"></div>
+      <section id="vue-membres" role="tabpanel" class="grille" aria-live="polite"></section>
+      <section id="vue-contacts" role="tabpanel" class="grille" aria-live="polite" hidden></section>
+      <p class="source">⚠️ = info déduite des fichiers du drive, à vérifier.</p>
+      <button id="sortir" class="secondaire" type="button">Se déconnecter</button>
+    </div>
+  </main>
+  <footer>Marsupil'asso · liste BDE · site en construction 🐾</footer>
+  <script src="js/config.js"></script>
+  <script src="js/commun.js"></script>
+  <script src="js/coffre.js"></script>
+  <script src="js/verrou.js"></script>
+  <script src="js/annuaire.js"></script>
+</body>
+</html>

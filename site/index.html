@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Espace BDE · Marsupil'asso</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../charte/variables.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="entete taches">
+    <div class="barre">
+      <a class="logo" href="index.html">Marsupil<span>'</span>asso</a>
+      <nav aria-label="Navigation principale">
+        <ul>
+          <li><a href="index.html" aria-current="page"><span class="ic" aria-hidden="true">🏠</span><span>Espace BDE</span></a></li>
+          <li><a href="annuaire.html"><span class="ic" aria-hidden="true">👥</span><span>Annuaire</span></a></li>
+          <li><a href="drives.html"><span class="ic" aria-hidden="true">🔒</span><span>Membres</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <h1>Espace BDE</h1>
+
+    <div class="tuiles" role="navigation" aria-label="Raccourcis">
+      <a id="t-cr" class="tuile large rouge" href="drives.html"><span class="ic" aria-hidden="true">📝</span><span class="t">Dernier CR</span></a>
+      <a id="t-campagne" class="tuile violet" href="drives.html"><span class="ic" aria-hidden="true">🗂️</span><span class="t">Drive campagne</span></a>
+      <a class="tuile jaune" href="annuaire.html"><span class="ic" aria-hidden="true">👥</span><span class="t">Annuaire</span></a>
+      <a id="t-cours" class="tuile jaune" href="drives.html"><span class="ic" aria-hidden="true">📚</span><span class="t">Drive cours</span></a>
+      <span class="tuile-vide" aria-hidden="true"></span>
+      <a class="tuile violet" href="espace-qr/index.html"><span class="ic" aria-hidden="true">🌴</span><span class="t">Direction Palombie</span></a>
+      <a class="tuile jaune" href="../chasse-au-tresor/site/depart-a337bc.html"><span class="ic" aria-hidden="true">🧭</span><span class="t">Chasse au trésor</span></a>
+    </div>
+  </main>
+  <footer>Marsupil'asso · liste BDE · site en construction 🐾</footer>
+  <script src="js/config.js"></script>
+  <script src="js/commun.js"></script>
+  <script src="js/coffre.js"></script>
+  <script src="js/verrou.js"></script>
+  <script>
+    /* Code déjà saisi sur ce téléphone : les tuiles ouvrent directement les liens.
+       Sinon elles mènent à l'espace membres, qui demande le code. */
+    Verrou.siDejaOuvert().then((d) => {
+      if (!d) return;
+      const lier = (id, url) => { const a = document.getElementById(id); if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; } };
+      lier("t-cr", Verrou.lienDernierCR(d).url);
+      lier("t-campagne", ((d.bde || []).find((x) => /campagne/i.test(x.titre)) || {}).url);
+      lier("t-cours", ((d.cours || [])[0] || {}).url);
+    });
+  </script>
+</body>
+</html>

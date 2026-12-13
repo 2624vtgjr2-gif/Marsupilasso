@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Espace QR code</title>
+<meta name="claude:search" content="Page mobile d'un événement étudiant, ouverte en scannant un QR code. On y trouve un plan du campus cliquable avec les activités par lieu, le programme fixe de la journée et un planning en direct qui affiche les changements et annonces. Style jaune tacheté de noir et violet, façon jungle de bande dessinée.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--jaune:#ffd21f;--violet:#5b2a86;--noir:#36154f;--rouge:light-dark(#b3261e,#ff8a80);--bd:3px solid light-dark(#36154f,#000);--sh:4px 5px 0 light-dark(#36154f,#000);
+--bg:light-dark(#fffaf0,#170c26);--ink:light-dark(#1b1220,#f6effc);--soft:light-dark(#6d5a7d,#bba9cf);
+--card:light-dark(#ffffff,#241538);--line:light-dark(#eadff2,#3a2654);--vio:light-dark(#5a2a8a,#c9a6f2);
+--zone:light-dark(#efe4f8,#2e1b47);--zoneTxt:light-dark(#3f1d63,#e7d6fb)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,"Baloo 2",system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--rouge);outline-offset:2px}
+
+header{background:var(--jaune);color:var(--violet);padding:18px 16px 0}
+header::after{content:"";display:block;height:22px;margin:8px -16px 0;background-image:radial-gradient(circle at 15% 40%,#36154f 0 6px,transparent 7px),radial-gradient(circle at 55% 70%,#36154f 0 4px,transparent 5px),radial-gradient(circle at 85% 30%,#36154f 0 3px,transparent 4px);background-size:70px 22px}
+.in{max-width:1000px;margin:0 auto}
+header .ev{background:var(--jaune);display:inline-block;padding:2px 10px;border-radius:10px;font-weight:900;font-size:15px}
+header h1{font-size:clamp(34px,8vw,52px);margin:6px 0 4px;text-shadow:3px 3px 0 #fff;display:block}
+nav{position:sticky;top:0;z-index:5;background:var(--jaune);padding:8px 16px 0;box-shadow:0 2px 0 var(--violet)}nav .in{display:flex;gap:6px}
+nav a{flex:1;text-align:center;padding:12px 6px;font-size:17px;border-radius:16px 16px 0 0;background:var(--violet);color:#fff;text-decoration:none;font-weight:900;min-height:44px}
+nav a[aria-current]{background:var(--bg);color:var(--vio)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--rouge);margin-right:6px;vertical-align:1px;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.25}}
+
+main{max-width:1000px;margin:0 auto;padding:16px}
+.now[hidden]{display:none}.now{border:var(--bd);box-shadow:var(--sh);background:var(--violet);color:#fff;border-radius:18px;padding:14px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px 20px}
+.now b{color:var(--jaune);font-weight:900}
+.now .lbl{font-size:13px;opacity:.85}
+.sim{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:14px;color:var(--soft);margin:10px 2px 0}
+.sim input{flex:1;min-width:120px;accent-color:var(--violet);height:44px}
+.sim output{font-weight:900;color:var(--vio)}
+
+section{display:none;margin-top:18px}section.on{display:block}
+h2{font-size:clamp(28px,5vw,40px);color:var(--vio);margin-bottom:10px}
+
+.mapwrap{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px;align-items:start}
+@media(max-width:720px){.mapwrap{grid-template-columns:minmax(0,1fr)}}
+.mapbox{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:12px;align-items:stretch}
+.floors{position:relative;aspect-ratio:300/380;background:light-dark(#fff,#1f1230);border:var(--bd);box-shadow:var(--sh);border-radius:22px;overflow:hidden}
+.floors svg{position:absolute;inset:0;width:100%;height:100%;display:block;transition:transform .65s cubic-bezier(.25,1.35,.4,1),opacity .45s,filter .45s}
+#f-1er{transform:translateY(-105%) scale(.9);opacity:0;filter:blur(6px)}
+.up #f-1er{transform:none;opacity:1;filter:none}
+.up #f-rdc{transform:translateY(105%) scale(.9);opacity:0;filter:blur(6px)}
+.sw{position:relative;border:var(--bd);box-shadow:var(--sh);border-radius:999px;background:var(--violet);display:grid;grid-template-rows:1fr 1fr;padding:0;color:#fff;font:700 17px Fredoka,system-ui,sans-serif;touch-action:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.sw span{position:relative;z-index:1;display:grid;place-items:center;transition:color .35s}
+.sw span:last-of-type,.up .sw span:first-of-type{color:#3f1d63}.up .sw span:last-of-type{color:#fff}
+.sw i{position:absolute;left:5px;right:5px;top:calc(50% + 3px);bottom:5px;border-radius:999px;background:var(--jaune);box-shadow:inset 0 -4px 0 #ffb020;transition:top .6s cubic-bezier(.3,1.55,.45,1),bottom .6s cubic-bezier(.3,1.55,.45,1)}
+.up .sw i{top:5px;bottom:calc(50% + 3px)}
+.sw i.go{animation:liq .6s}
+@keyframes liq{30%{transform:scale(.8,1.25)}65%{transform:scale(1.08,.92)}100%{transform:none}}
+.z .lb{font:800 15px Nunito,sans-serif;text-anchor:middle;dominant-baseline:central}
+.z .bd{fill:var(--violet)}.z .bn{fill:#fff;font:900 13px Nunito,sans-serif;text-anchor:middle;dominant-baseline:central}
+.z.live .bd{fill:var(--rouge)}.z.live .bn{fill:#fff}
+.z rect{fill:var(--zone);stroke:var(--violet);stroke-width:1.5;rx:10px;transition:fill .2s}
+.z text{fill:var(--zoneTxt);font:800 14px Nunito,sans-serif;pointer-events:none}
+.z .cnt{font:900 13px Nunito,sans-serif;fill:var(--violet)}
+.z.live rect{fill:var(--jaune)}.z.live text{fill:#3f1d63}
+.z.sel rect{stroke:var(--rouge);stroke-width:4}
+.z{cursor:pointer}
+.path{fill:none;stroke:var(--soft);stroke-width:2;stroke-dasharray:5 6;opacity:.6}
+.panel{background:var(--card);border:var(--bd);box-shadow:var(--sh);border-radius:18px;padding:16px}
+.panel h3{font-size:24px;color:var(--vio);margin-bottom:6px}
+.hint{color:var(--soft);font-size:14px;margin:8px 2px}
+
+.list{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.item{background:var(--card);border:var(--bd);box-shadow:var(--sh);border-radius:16px;padding:12px 14px;display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:4px 12px}
+.item .h{font-weight:900;color:var(--vio);font-size:15px}
+.item .t{font-weight:900}
+.item .d{grid-column:2;color:var(--soft);font-size:15px}
+.item .where{grid-column:2;font-size:14px}
+.where button{background:none;border:0;padding:0;color:var(--vio);font-weight:700;text-decoration:underline;min-height:24px}
+.item.live{background:light-dark(#fff3c4,#3a2f12);box-shadow:4px 5px 0 #ffb020}
+.item.past{opacity:.55}
+.item.cancel .t{text-decoration:line-through}
+.tag{display:inline-block;font-size:12px;font-weight:900;border-radius:8px;padding:1px 8px;margin-left:6px;vertical-align:2px;background:var(--violet);color:#fff}
+.tag.y{background:var(--jaune);color:#3f1d63}.tag.r{background:var(--rouge)}
+.old{display:block;text-decoration:line-through;opacity:.6;font-weight:400}
+details{margin-top:10px}summary{cursor:pointer;color:var(--soft);font-weight:700;min-height:44px;display:flex;align-items:center}
+.cols>div:last-child{order:-1}@media(min-width:721px){.cols>div:last-child{order:0}}
+
+.cols{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px}
+@media(max-width:720px){.cols{grid-template-columns:minmax(0,1fr)}}
+.feed{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.feed li{background:var(--card);border:var(--bd);border-left-width:8px;box-shadow:var(--sh);border-radius:12px;padding:10px 12px}
+.feed li.urgent{border-left-color:var(--rouge);background:light-dark(#fff0ec,#3a1a22)}
+.feed time{font-weight:900;color:var(--vio);margin-right:6px}
+.empty{color:var(--soft);font-style:italic}
+footer{max-width:1000px;margin:24px auto 0;padding:16px;color:var(--soft);font-size:13px;border-top:2px dashed var(--line)}
+@media(prefers-reduced-motion:reduce){.dot{animation:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="in">
+ <span class="ev" id="evDate">…</span>
+ <h1 id="evNom">Direction Palombie</h1>
+</div></header>
+<nav><div class="in">
+  <a href="#plan" data-v="plan">Plan</a>
+  <a href="#programme" data-v="programme">Programme</a>
+  <a href="#direct" data-v="direct"><span class="dot"></span>En direct</a>
+ </div></nav>
+
+<main>
+ <div class="now" id="now"></div>
+ <div class="sim" id="sim" hidden>
+  <span>Aperçu, heure simulée</span>
+  <input type="range" id="simT" min="1020" max="1350" step="5" value="1170" aria-label="Heure simulée">
+  <output id="simO"></output>
+ </div>
+
+ <section id="v-plan">
+  <h2>Le plan</h2>
+  <div class="mapwrap">
+   <div><div class="mapbox" id="mapbox">
+    <div class="floors"><svg id="f-rdc" viewBox="0 0 300 380" role="img" aria-label="Plan du rez-de-chaussée"></svg><svg id="f-1er" viewBox="0 0 300 380" role="img" aria-label="Plan du 1er étage"></svg></div>
+    <button class="sw" id="sw" role="switch" aria-checked="false" aria-label="Afficher le 1er étage"><span>1er</span><span>RDC</span><i></i></button>
+   </div>
+   <p class="hint">Touche un lieu pour voir ce qui s'y passe. En jaune : en ce moment. Le chiffre : activités à venir. Glisse le bouton pour changer d'étage.</p></div>
+   <div class="panel" id="zp"></div>
+  </div>
+ </section>
+
+ <section id="v-programme">
+  <h2>Le programme</h2>
+  <p class="hint">Programme officiel annoncé à l'avance. Les changements de dernière minute sont dans « En direct ».</p>
+  <ul class="list" id="fixe"></ul>
+ </section>
+
+ <section id="v-direct">
+  <h2>En direct</h2>
+  <div class="cols">
+   <div><h3 class="hint">Planning mis à jour</h3><ul class="list" id="evo"></ul><details id="pastW"><summary id="pastS"></summary><ul class="list" id="past"></ul></details></div>
+   <div><h3 class="hint">Annonces</h3><ul class="feed" id="feed"></ul></div>
+  </div>
+ </section>
+</main>
+<footer>Plan, horaires et activités provisoires (exemple), à remplacer par le vrai plan de l'école et le vrai programme. Organisé par la Marsupil'asso.</footer>
+
+<script src="donnees.js"></script>
+<script>
+{
+const D = window.MARSU || {zones:[],fixe:[],direct:[],evenement:{}};
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// minutes depuis minuit ; avant 6h = nuit suivante
+const m = h => { if(!h) return null; const [a,b] = String(h).trim().split(/[:h]/).map(Number); let v = a*60+(b||0); return a < 6 ? v+1440 : v; };
+const hh = v => { v = ((v%1440)+1440)%1440; return String(Math.floor(v/60)).padStart(2,'0')+'h'+String(v%60).padStart(2,'0'); };
+const zoneNom = id => (D.zones.find(z=>z.id===id)||{}).nom || id || '';
+let direct = D.direct || [];
+let sel = null;
+
+const ev = D.evenement || {};
+$('#evNom').textContent = ev.nom || 'Événement';
+const dt = ev.date ? new Date(ev.date+'T12:00') : null;
+$('#evDate').textContent = (dt ? dt.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}) : '') + (ev.sousTitre ? ' · '+ev.sousTitre : '');
+
+// Jour J (ou nuit qui suit) : heure réelle. Sinon : heure simulée.
+const isToday = () => {
+ if(!dt) return false;
+ const n = new Date(), d = new Date(n); if(n.getHours() < 6) d.setDate(d.getDate()-1);
+ return d.getFullYear()===dt.getFullYear() && d.getMonth()===dt.getMonth() && d.getDate()===dt.getDate();
+};
+const live = isToday();
+$('#sim').hidden = live;
+const now = () => { if(!live) return +$('#simT').value; const n=new Date(); let v=n.getHours()*60+n.getMinutes(); return n.getHours()<6?v+1440:v; };
+
+// Fusion planning fixe + changements publiés à l'heure t
+function planning(t){
+ const out = D.fixe.map(a => ({...a, s:m(a.debut), e:m(a.fin), etat:''}));
+ for(const c of direct){
+  if(c.heure && m(c.heure) > t) continue;
+  if(c.type==='modif'){
+   const a = out.find(x=>x.id===c.activite); if(!a) continue;
+   if(String(c.annule)==='true'){ a.etat='annulé'; continue; }
+   if(c.debut && m(c.debut)!==a.s){ a.oldS=a.s; a.s=m(c.debut); a.etat='décalé'; }
+   if(c.fin && m(c.fin)!==a.e){ a.e=m(c.fin); a.etat=a.etat||'prolongé'; }
+   if(c.zone && c.zone!==a.zone){ a.oldZ=a.zone; a.zone=c.zone; a.etat='déplacé'; }
+  } else if(c.type==='ajout' && c.titre){
+   out.push({id:'+'+c.titre, titre:c.titre, zone:c.zone, desc:c.desc||'', s:m(c.debut), e:m(c.fin), etat:'nouveau'});
+  }
+ }
+ return out.sort((a,b)=>a.s-b.s);
+}
+const enCours = (a,t) => a.etat!=='annulé' && a.s<=t && t<a.e;
+
+function item(a,t,showChanges){
+ const cls = a.etat==='annulé'?'cancel':enCours(a,t)?'live':a.e<=t?'past':'';
+ const tag = enCours(a,t)?'<span class="tag y">en cours</span>':'';
+ const ch = showChanges && a.etat ? `<span class="tag ${a.etat==='annulé'?'r':''}">${esc(a.etat)}</span>` : '';
+ const old = showChanges && a.oldS!=null ? `<span class="old">${hh(a.oldS)}</span>` : '';
+ return `<li class="item ${cls}"><span class="h">${old}${hh(a.s)}</span><span class="t">${esc(a.titre)}${tag}${ch}</span>
+ ${a.desc?`<span class="d">${esc(a.desc)}</span>`:''}
+ <span class="where">📍 <button data-z="${esc(a.zone)}">${esc(zoneNom(a.zone))}</button> · jusqu'à ${hh(a.e)}</span></li>`;
+}
+
+function zoneSvg(z,p,t){
+ const n = p.filter(a=>a.zone===z.id && a.etat!=='annulé' && a.e>t).length;
+ const on = p.some(a=>a.zone===z.id && enCours(a,t));
+ const cx = z.x+z.w/2, cy = z.y+z.h/2, vert = z.h > z.w*1.5 && z.w < 100;
+ const by = vert ? z.y+z.h-20 : z.y+18, bx = vert ? cx : z.x+z.w-18;
+ let lb;
+ if(vert){ // lettres empilées, à l'endroit
+  const L = [...z.nom.toUpperCase()].filter(c=>c!==' '), st = Math.min(19, (z.h-60)/L.length), y0 = cy-14-st*(L.length-1)/2;
+  lb = `<text class="lb">${L.map((c,i)=>`<tspan x="${cx}" y="${y0+i*st}">${esc(c)}</tspan>`).join('')}</text>`;
+ } else { // horizontal, coupé en lignes si besoin
+  const lines = [], max = Math.floor((z.w-20)/8.5);
+  for(const w of z.nom.split(' ')){ const l = lines[lines.length-1]; if(l && (l+' '+w).length <= max) lines[lines.length-1] = l+' '+w; else lines.push(w); }
+  const y0 = cy+4-9*(lines.length-1);
+  lb = `<text class="lb">${lines.map((l,i)=>`<tspan x="${cx}" y="${y0+i*18}">${esc(l)}</tspan>`).join('')}</text>`;
+ }
+ return `<g class="z${on?' live':''}${sel===z.id?' sel':''}" data-z="${esc(z.id)}" tabindex="0" role="button" aria-label="${esc(z.nom)}">
+  <rect x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="12"/>
+  ${lb}
+  ${n?`<circle class="bd" cx="${bx}" cy="${by}" r="12"/><text class="bn" x="${bx}" y="${by+1}">${n}</text>`:''}
+ </g>`;
+}
+function drawMap(p,t){
+ for(const f of ['rdc','1er']) $('#f-'+f).innerHTML = D.zones.filter(z=>(z.etage||'rdc')===f).map(z=>zoneSvg(z,p,t)).join('');
+ const z = D.zones.find(z=>z.id===sel);
+ if(!z){ $('#zp').innerHTML = '<h3>Où aller ?</h3><p class="hint">Choisis un lieu sur le plan.</p>' + nowList(p,t); return; }
+ const acts = p.filter(a=>a.zone===z.id);
+ $('#zp').innerHTML = `<h3>${esc(z.nom)}</h3>` + (acts.length ? `<ul class="list">${acts.map(a=>item(a,t,true)).join('')}</ul>` : '<p class="empty">Rien de prévu ici.</p>');
+}
+const nowList = (p,t) => { const c = p.filter(a=>enCours(a,t)); return c.length?`<ul class="list">${c.map(a=>item(a,t,true)).join('')}</ul>`:''; };
+
+function render(){
+ const t = now();
+ $('#simO').textContent = hh(t);
+ const p = planning(t);
+ const cur = p.filter(a=>enCours(a,t)), next = p.find(a=>a.etat!=='annulé' && a.s>t);
+ $('#now').innerHTML = `<div><div class="lbl">Maintenant</div>${cur.length?cur.map(a=>`<b>${esc(a.titre)}</b> · ${esc(zoneNom(a.zone))}`).join('<br>'):'Pas d\'activité en ce moment'}</div>
+  <div><div class="lbl">Ensuite</div>${next?`<b>${hh(next.s)}</b> ${esc(next.titre)} · ${esc(zoneNom(next.zone))}`:'Fin du programme'}</div>`;
+ drawMap(p,t);
+ const f = D.fixe.map(a=>({...a,s:m(a.debut),e:m(a.fin)})).sort((a,b)=>a.s-b.s);
+ $('#fixe').innerHTML = f.map(a=>item(a,t,false)).join('');
+ const done = p.filter(a=>a.e<=t && a.etat!=='annulé'), todo = p.filter(a=>!done.includes(a));
+ $('#evo').innerHTML = todo.map(a=>item(a,t,true)).join('') || '<li class="empty">Le programme est terminé, merci d\'être venus !</li>';
+ $('#past').innerHTML = done.map(a=>item(a,t,true)).join('');
+ $('#pastW').hidden = !done.length; $('#pastS').textContent = 'Déjà terminé ('+done.length+')';
+ const fd = direct.filter(c=>!c.heure || m(c.heure)<=t).sort((a,b)=>m(b.heure)-m(a.heure));
+ $('#feed').innerHTML = fd.length ? fd.map(c=>`<li class="${c.type==='urgent'?'urgent':''}"><time>${c.heure?hh(m(c.heure)):''}</time>${esc(c.texte)}${c.zone?` <span class="where">📍 <button data-z="${esc(c.zone)}">${esc(zoneNom(c.zone))}</button></span>`:''}</li>`).join('') : '<li class="empty">Aucune annonce pour l\'instant.</li>';
+}
+
+function show(){
+ const v = ['plan','programme','direct'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'plan';
+ document.querySelectorAll('section').forEach(s=>s.classList.toggle('on', s.id==='v-'+v));
+ $('#now').hidden = v==='plan';
+ document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current', a.dataset.v===v));
+}
+let etage = 'rdc';
+function setEtage(f){
+ if(f===etage) return; etage = f;
+ const up = f==='1er', sw = $('#sw'), k = sw.querySelector('i');
+ $('#mapbox').classList.toggle('up', up);
+ sw.setAttribute('aria-checked', up); sw.setAttribute('aria-label', up?'Afficher le rez-de-chaussée':'Afficher le 1er étage');
+ k.classList.remove('go'); void k.offsetWidth; k.classList.add('go');
+}
+const pick = id => { sel = sel===id?null:id; const z = D.zones.find(z=>z.id===id); if(z) setEtage(z.etage||'rdc'); if(location.hash!=='#plan') location.hash='plan'; render(); };
+{ const sw = $('#sw'); let y0 = null, swiped = false;
+ sw.addEventListener('pointerdown', e => { y0 = e.clientY; swiped = false; });
+ sw.addEventListener('pointerup', e => { if(y0!==null && Math.abs(e.clientY-y0) > 15){ setEtage(e.clientY<y0?'1er':'rdc'); swiped = true; } y0 = null; });
+ sw.addEventListener('click', () => { if(swiped){ swiped = false; return; } setEtage(etage==='rdc'?'1er':'rdc'); });
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-z]'); if(b) pick(b.dataset.z); });
+document.addEventListener('keydown', e => { const b = e.target.closest('g[data-z]'); if(b && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); pick(b.dataset.z); } });
+$('#simT').addEventListener('input', render);
+addEventListener('hashchange', show);
+
+// Lecture du Google Sheet publié en CSV (colonnes = noms des champs de "direct")
+function csv(txt){
+ const rows=[]; let r=[''], q=false;
+ for(let i=0;i<txt.length;i++){ const c=txt[i];
+  if(q){ if(c==='"'&&txt[i+1]==='"'){r[r.length-1]+='"';i++;} else if(c==='"') q=false; else r[r.length-1]+=c; }
+  else if(c==='"') q=true; else if(c===',') r.push(''); else if(c==='\n'){rows.push(r);r=['']} else if(c!=='\r') r[r.length-1]+=c; }
+ rows.push(r);
+ const [head,...body] = rows; const k = head.map(h=>h.trim());
+ return body.filter(x=>x.some(v=>v.trim())).map(x=>Object.fromEntries(k.map((h,i)=>[h,(x[i]||'').trim()])));
+}
+async function sync(){
+ if(!D.sheetCsv) return;
+ try{ const r = await fetch(D.sheetCsv+(D.sheetCsv.includes('?')?'&':'?')+'t='+Date.now()); if(r.ok){ direct = csv(await r.text()); render(); } }catch(e){}
+}
+
+show(); render(); sync();
+setInterval(()=>{ if(live) render(); }, 30000);
+setInterval(sync, 60000);
+}
+</script>
+</body>
+</html>

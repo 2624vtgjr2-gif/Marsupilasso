@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Modifier l'espace membres</title>
+  <link rel="stylesheet" href="../../charte/variables.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    main { max-width: 820px; }
+    label { font-weight: 800; display: block; margin: 16px 0 6px; }
+    input, textarea { width: 100%; font: inherit; font-size: 16px; padding: 12px; border: 3px solid var(--violet); border-radius: 14px; }
+    textarea { min-height: 380px; font-family: ui-monospace, monospace; font-size: 13px; }
+    #sortie { min-height: 140px; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    .actions button { min-height: 52px; padding: 0 20px; border-radius: 999px; font-weight: 800; border: 3px solid var(--violet-fonce); background: var(--violet); color: #fff; cursor: pointer; }
+    ol li { margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>🔑 Modifier l'espace membres</h1>
+    <p class="hypothese">Tout se passe sur ton appareil : rien n'est envoyé nulle part.</p>
+    <ol>
+      <li>Entre le <strong>code actuel</strong> et clique sur « Ouvrir » : le contenu apparaît en dessous.</li>
+      <li>Modifie le texte (liens, membres, contacts, lien du dernier CR). Garde bien les guillemets et les virgules.</li>
+      <li>Choisis le code (le même ou un nouveau) et clique sur « Générer ».</li>
+      <li>Copie le bloc obtenu dans <code>js/config.js</code>, à la place de <code>coffreMembres: { … }</code>.</li>
+    </ol>
+
+    <label for="ancien">Code actuel</label>
+    <div class="actions" style="margin-top:0">
+      <input id="ancien" type="password" style="flex:1">
+      <button id="charger" type="button">Ouvrir</button>
+    </div>
+
+    <label for="contenu-json">Contenu de l'espace membres</label>
+    <textarea id="contenu-json" spellcheck="false" placeholder="Ouvre d'abord avec le code actuel"></textarea>
+
+    <label for="code">Code à utiliser (6 caractères minimum)</label>
+    <input id="code" type="text" autocomplete="off">
+
+    <div class="actions"><button id="generer" type="button">Générer</button></div>
+
+    <label for="sortie">À coller dans js/config.js</label>
+    <textarea id="sortie" readonly></textarea>
+    <p id="message" class="erreur" role="status"></p>
+  </main>
+  <script src="../js/config.js"></script>
+  <script src="../js/coffre.js"></script>
+  <script>
+  (function () {
+    const zone = document.getElementById("contenu-json");
+    const msg = document.getElementById("message");
+    document.getElementById("charger").onclick = async () => {
+      const code = document.getElementById("ancien").value;
+      try {
+        zone.value = JSON.stringify(await Coffre.dechiffrer(code, BDE_CONFIG.coffreMembres), null, 2);
+        document.getElementById("code").value = code;
+        msg.textContent = "Contenu ouvert ✅";
+      } catch (e) { msg.textContent = "Code actuel incorrect."; }
+    };
+    document.getElementById("generer").onclick = async () => {
+      let objet;
+      try { objet = JSON.parse(zone.value); }
+      catch (e) { msg.textContent = "Le contenu a une erreur de syntaxe (guillemet ou virgule ?) : " + e.message; return; }
+      const code = document.getElementById("code").value;
+      if (code.trim().length < 6) { msg.textContent = "Choisis un code d'au moins 6 caractères."; return; }
+      const c = await Coffre.chiffrer(code, objet);
+      document.getElementById("sortie").value =
+        `  coffreMembres: {\n    sel: "${c.sel}",\n    iv: "${c.iv}",\n    donnees: "${c.donnees}"\n  }`;
+      msg.textContent = "C'est prêt : copie ce bloc dans js/config.js. Si le code a changé, préviens les membres.";
+    };
+  })();
+  </script>
+</body>
+</html>
