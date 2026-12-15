@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Le départ · Chasse au trésor · Direction Palombie</title>
+<title>L&#x27;expédition Palombie · L&#x27;expédition Palombie</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
@@ -14,26 +14,33 @@
   <header>
     <div class="asso">Soirée Libre L1 · Direction Palombie<br>lun. 18 janv.</div>
     <div class="icone">🌴</div>
-    <h1>Le départ</h1>
-    <div class="progress"><span class="here"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+    <h1>L&#x27;expédition Palombie</h1>
   </header>
-  <div class="card"><p>Bienvenue dans la Soirée Libre L1 Direction Palombie ! Le trésor de la Marsupil&#x27;asso est caché quelque part dans l&#x27;école. À chaque étape, scannez le QR code, récupérez une lettre et résolvez l&#x27;énigme pour trouver la suivante. Notez bien chaque lettre : à la fin, il faudra le mot secret.</p></div>
+  <div class="card"><p>Un trésor est caché en Palombie ! Toute la soirée, réussis les missions dans l&#x27;ordre que tu veux : chaque mission réussie te donne une lettre. Aux stands, l&#x27;orga ne te montre son QR que si tu as réussi le défi. Trois QR sont cachés dans l&#x27;école. Avec les 10 lettres, remets le mot secret dans l&#x27;ordre pour ouvrir le coffre. Les plus rapides cassent les piñatas !</p></div><div class="card"><h2>Comment gagner une lettre</h2><ul class="missions"><li><span>🐂</span><b>L&#x27;arène du Jaguar</b><small>Tiens 10 secondes sur le Jaguar mécanique ou gagne ton Choc des Marsus (sumo). L&#x27;orga te montre le QR seulement si tu réussis. · Allée des molécules</small></li><li><span>🥚</span><b>La liane de Palombie</b><small>Traverse la slackline jusqu&#x27;au bout avec l&#x27;œuf de Marsupilami dans la cuillère, sans le faire tomber. · Allée des molécules</small></li><li><span>✨</span><b>Les tatouages de la tribu</b><small>Fais-toi tatouer, puis devine en moins de 3 essais quel animal de Palombie le tatoueur t&#x27;a dessiné. · Allée des molécules, près de la file</small></li><li><span>🌮</span><b>La file du Festin</b><small>Avec ton groupe, trouve le mot des mimes à la chaîne ou gagne une manche de Time&#x27;s Up dans la file du repas. · File du repas</small></li><li><span>📦</span><b>In ze Boîte, édition Palombie</b><small>Gagne une manche d&#x27;In ze Boîte avec ton équipe. · Godechot</small></li><li><span>🎨</span><b>L&#x27;atelier des explorateurs</b><small>Dessine une case de la fresque BD qui continue vraiment l&#x27;histoire : l&#x27;orga valide. · Kfet</small></li><li><span>📸</span><b>Le Marsu-Maton</b><small>Passe ta tête dans le photobooth Marsupilami et prends la pose. · Hall (QR collé dans le photobooth)</small></li><li><span>🔢</span><b>La grille du sorcier</b><small>QR caché. Énigme pour le trouver : Peintre espagnol des plages et du soleil, sa salle est au 1er étage.</small></li><li><span>🎬</span><b>Le ciné Palombie</b><small>QR caché. Énigme pour le trouver : Mon premier fait des bulles sur un chocolat chaud, mon second n&#x27;a pas d&#x27;angles : c&#x27;est un amphi du rez-de-chaussée.</small></li><li><span>💾</span><b>Le code de Turing</b><small>QR caché. Énigme pour le trouver : Il a cassé le code Enigma et on l&#x27;appelle le père de l&#x27;informatique. Sa salle est au 1er étage.</small></li></ul></div><div class="card"><h2>⏰ La finale</h2><p>À 21h15 dans le Hall : grande finale des piñatas pour ceux qui ont ouvert le coffre, puis départ tous ensemble pour l'after !</p></div>
+  <div class="card slots-card"><h2>Tes lettres (dans le désordre)</h2><div class="slots" id="slots"></div>
+    <small id="compte"></small></div>
   
-  <div class="card enigme"><h2>🧩 Énigme</h2><p>Ici on fait la queue pour un verre ou un snack, et la buvette reste ouverte toute la soirée. Où suis-je ?</p></div>
-  <button onclick="indice()">Besoin d'un indice ?</button>
-  <div class="indice-txt" id="indice">💡 Direction la Kfet, au rez-de-chaussée.</div>
-  <div class="collecte" id="collecte"></div>
-  <footer>Chasse au trésor de la Marsupil'asso · ne partagez pas les QR codes, c'est de la triche&nbsp;!</footer>
+  <a class="btn" href="final-bced80.html">💰 Ouvrir le coffre</a>
+  <footer>Chasse au trésor de la Marsupil'asso · finale à 21h15 dans le Hall</footer>
 </div>
 <script>
-const NB = 5;
-const KEY = "marsu-chasse";
+const KEY = "marsu-chasse-v3", N = 10;
+const M = [{"nom": "L'arène du Jaguar", "lieu": "Allée des molécules", "icone": "🐂"}, {"nom": "La liane de Palombie", "lieu": "Allée des molécules", "icone": "🥚"}, {"nom": "Les tatouages de la tribu", "lieu": "Allée des molécules, près de la file", "icone": "✨"}, {"nom": "La file du Festin", "lieu": "File du repas", "icone": "🌮"}, {"nom": "In ze Boîte, édition Palombie", "lieu": "Godechot", "icone": "📦"}, {"nom": "L'atelier des explorateurs", "lieu": "Kfet", "icone": "🎨"}, {"nom": "Le Marsu-Maton", "lieu": "Hall (QR collé dans le photobooth)", "icone": "📸"}, {"nom": "La grille du sorcier", "lieu": "Sorolla (QR caché)", "icone": "🔢"}, {"nom": "Le ciné Palombie", "lieu": "Mousseron (QR caché)", "icone": "🎬"}, {"nom": "Le code de Turing", "lieu": "Turing (QR caché)", "icone": "💾"}];
 const st = JSON.parse(localStorage.getItem(KEY) || "{}");
+const garde = (i, l) => { st[i] = l; localStorage.setItem(KEY, JSON.stringify(st)); dessine(); };
+const dec = s => atob(s).split("").reverse().join("");
+function dessine() {
+  const eu = Object.keys(st).map(k => st[k]).sort();
+  document.getElementById("slots").innerHTML = Array.from({length: N}, (_, i) =>
+    '<span class="' + (eu[i] ? "ok" : "") + '">' + (eu[i] || "?") + "</span>").join("");
+  const n = Object.keys(st).length;
+  document.getElementById("compte").textContent = n + " lettre" + (n > 1 ? "s" : "") + " sur " + N;
+  const ul = document.getElementById("missions");
+  if (ul) ul.innerHTML = M.map((m, i) => '<li class="' + (st[i] ? "fait" : "") + '"><span>' + m.icone + "</span><b>" + m.nom +
+    "</b><small>" + m.lieu + "</small>" + (st[i] ? "<i>✓</i>" : "") + "</li>").join("");
+}
 
-const lettres = Object.keys(st).sort().map(k => st[k]).join("");
-const c = document.getElementById("collecte");
-if (c) c.innerHTML = lettres ? "Lettres récoltées : <b>" + lettres + "</b>" : "";
-function indice() { document.getElementById("indice").classList.add("show"); }
+dessine();
 </script>
 </body>
 </html>

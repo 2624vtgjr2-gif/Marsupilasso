@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>In ze Boîte, édition Palombie · L&#x27;expédition Palombie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="asso">Soirée Libre L1 · Direction Palombie<br>lun. 18 janv.</div>
+    <div class="icone">📦</div>
+    <h1>In ze Boîte, édition Palombie</h1>
+  </header>
+  <div class="card"><h2>In ze Boîte, édition Palombie · réussi !</h2><p>Gagne une manche d&#x27;In ze Boîte avec ton équipe.</p></div><div class="card lettre"><h2>Ta lettre</h2><div class="big">T</div><small>Une des 10 lettres du mot secret</small></div>
+  <div class="card slots-card"><h2>Tes lettres (dans le désordre)</h2><div class="slots" id="slots"></div>
+    <small id="compte"></small></div>
+  <div class="card"><h2>Les missions</h2><ul class="missions" id="missions"></ul></div>
+  <a class="btn" href="final-bced80.html">💰 Ouvrir le coffre</a>
+  <footer>Chasse au trésor de la Marsupil'asso · finale à 21h15 dans le Hall</footer>
+</div>
+<script>
+const KEY = "marsu-chasse-v3", N = 10;
+const M = [{"nom": "L'arène du Jaguar", "lieu": "Allée des molécules", "icone": "🐂"}, {"nom": "La liane de Palombie", "lieu": "Allée des molécules", "icone": "🥚"}, {"nom": "Les tatouages de la tribu", "lieu": "Allée des molécules, près de la file", "icone": "✨"}, {"nom": "La file du Festin", "lieu": "File du repas", "icone": "🌮"}, {"nom": "In ze Boîte, édition Palombie", "lieu": "Godechot", "icone": "📦"}, {"nom": "L'atelier des explorateurs", "lieu": "Kfet", "icone": "🎨"}, {"nom": "Le Marsu-Maton", "lieu": "Hall (QR collé dans le photobooth)", "icone": "📸"}, {"nom": "La grille du sorcier", "lieu": "Sorolla (QR caché)", "icone": "🔢"}, {"nom": "Le ciné Palombie", "lieu": "Mousseron (QR caché)", "icone": "🎬"}, {"nom": "Le code de Turing", "lieu": "Turing (QR caché)", "icone": "💾"}];
+const st = JSON.parse(localStorage.getItem(KEY) || "{}");
+const garde = (i, l) => { st[i] = l; localStorage.setItem(KEY, JSON.stringify(st)); dessine(); };
+const dec = s => atob(s).split("").reverse().join("");
+function dessine() {
+  const eu = Object.keys(st).map(k => st[k]).sort();
+  document.getElementById("slots").innerHTML = Array.from({length: N}, (_, i) =>
+    '<span class="' + (eu[i] ? "ok" : "") + '">' + (eu[i] || "?") + "</span>").join("");
+  const n = Object.keys(st).length;
+  document.getElementById("compte").textContent = n + " lettre" + (n > 1 ? "s" : "") + " sur " + N;
+  const ul = document.getElementById("missions");
+  if (ul) ul.innerHTML = M.map((m, i) => '<li class="' + (st[i] ? "fait" : "") + '"><span>' + m.icone + "</span><b>" + m.nom +
+    "</b><small>" + m.lieu + "</small>" + (st[i] ? "<i>✓</i>" : "") + "</li>").join("");
+}
+garde(4, "T");
+dessine();
+</script>
+</body>
+</html>
