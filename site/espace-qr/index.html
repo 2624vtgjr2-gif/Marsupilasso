@@ -144,7 +144,7 @@ footer{max-width:1000px;margin:24px auto 0;padding:16px;color:var(--soft);font-s
   </div>
  </section>
 </main>
-<footer>Plan, horaires et activités provisoires (exemple), à remplacer par le vrai plan de l'école et le vrai programme. Organisé par la Marsupil'asso.</footer>
+<footer>Programme susceptible de changer : regarde l'onglet Direct. Organisé par la Marsupil'asso.</footer>
 
 <script src="donnees.js"></script>
 <script>
@@ -175,8 +175,10 @@ $('#sim').hidden = live;
 const now = () => { if(!live) return +$('#simT').value; const n=new Date(); let v=n.getHours()*60+n.getMinutes(); return n.getHours()<6?v+1440:v; };
 
 // Fusion planning fixe + changements publiés à l'heure t
+// Activité « mystère » : avant son début, on n'affiche que le teaser (le vrai nom se révèle à l'heure dite)
+const masque = (a,t) => (a.mystere && t < m(a.debut)) ? {...a, titre:a.mystere, desc:a.teaser||'', zone:a.lieuVisible?a.zone:'', secret:true} : a;
 function planning(t){
- const out = D.fixe.map(a => ({...a, s:m(a.debut), e:m(a.fin), etat:''}));
+ const out = D.fixe.map(a => ({...masque(a,t), s:m(a.debut), e:m(a.fin), etat:''}));
  for(const c of direct){
   if(c.heure && m(c.heure) > t) continue;
   if(c.type==='modif'){
@@ -200,7 +202,7 @@ function item(a,t,showChanges){
  const old = showChanges && a.oldS!=null ? `<span class="old">${hh(a.oldS)}</span>` : '';
  return `<li class="item ${cls}"><span class="h">${old}${hh(a.s)}</span><span class="t">${esc(a.titre)}${tag}${ch}</span>
  ${a.desc?`<span class="d">${esc(a.desc)}</span>`:''}
- <span class="where">📍 <button data-z="${esc(a.zone)}">${esc(zoneNom(a.zone))}</button> · jusqu'à ${hh(a.e)}</span></li>`;
+ <span class="where">📍 ${a.zone?`<button data-z="${esc(a.zone)}">${esc(zoneNom(a.zone))}</button>`:'Lieu secret'}${a.secret?'':` · jusqu'à ${hh(a.e)}`}</span></li>`;
 }
 
 function zoneSvg(z,p,t){
@@ -227,7 +229,7 @@ function zoneSvg(z,p,t){
 function drawMap(p,t){
  for(const f of ['rdc','1er']) $('#f-'+f).innerHTML = D.zones.filter(z=>(z.etage||'rdc')===f).map(z=>zoneSvg(z,p,t)).join('');
  const z = D.zones.find(z=>z.id===sel);
- if(!z){ $('#zp').innerHTML = '<h3>Où aller ?</h3><p class="hint">Choisis un lieu sur le plan.</p>' + nowList(p,t); return; }
+ if(!z){ const autres = D.zones.filter(z=>!['rdc','1er'].includes(z.etage||'rdc')); $('#zp').innerHTML = '<h3>Où aller ?</h3><p class="hint">Choisis un lieu sur le plan.</p>' + (autres.length?`<p class="where">Autres lieux : ${autres.map(z=>`<button data-z="${esc(z.id)}">${esc(z.nom)}</button>`).join(' · ')}</p>`:'') + nowList(p,t); return; }
  const acts = p.filter(a=>a.zone===z.id);
  $('#zp').innerHTML = `<h3>${esc(z.nom)}</h3>` + (acts.length ? `<ul class="list">${acts.map(a=>item(a,t,true)).join('')}</ul>` : '<p class="empty">Rien de prévu ici.</p>');
 }
@@ -238,10 +240,10 @@ function render(){
  $('#simO').textContent = hh(t);
  const p = planning(t);
  const cur = p.filter(a=>enCours(a,t)), next = p.find(a=>a.etat!=='annulé' && a.s>t);
- $('#now').innerHTML = `<div><div class="lbl">Maintenant</div>${cur.length?cur.map(a=>`<b>${esc(a.titre)}</b> · ${esc(zoneNom(a.zone))}`).join('<br>'):'Pas d\'activité en ce moment'}</div>
-  <div><div class="lbl">Ensuite</div>${next?`<b>${hh(next.s)}</b> ${esc(next.titre)} · ${esc(zoneNom(next.zone))}`:'Fin du programme'}</div>`;
+ $('#now').innerHTML = `<div><div class="lbl">Maintenant</div>${cur.length?cur.map(a=>`<b>${esc(a.titre)}</b>${a.zone?' · '+esc(zoneNom(a.zone)):''}`).join('<br>'):'Pas d\'activité en ce moment'}</div>
+  <div><div class="lbl">Ensuite</div>${next?`<b>${hh(next.s)}</b> ${esc(next.titre)}${next.zone?' · '+esc(zoneNom(next.zone)):''}`:'Fin du programme'}</div>`;
  drawMap(p,t);
- const f = D.fixe.map(a=>({...a,s:m(a.debut),e:m(a.fin)})).sort((a,b)=>a.s-b.s);
+ const f = D.fixe.map(a=>({...masque(a,t),s:m(a.debut),e:m(a.fin)})).sort((a,b)=>a.s-b.s);
  $('#fixe').innerHTML = f.map(a=>item(a,t,false)).join('');
  const done = p.filter(a=>a.e<=t && a.etat!=='annulé'), todo = p.filter(a=>!done.includes(a));
  $('#evo').innerHTML = todo.map(a=>item(a,t,true)).join('') || '<li class="empty">Le programme est terminé, merci d\'être venus !</li>';
@@ -265,7 +267,7 @@ function setEtage(f){
  sw.setAttribute('aria-checked', up); sw.setAttribute('aria-label', up?'Afficher le rez-de-chaussée':'Afficher le 1er étage');
  k.classList.remove('go'); void k.offsetWidth; k.classList.add('go');
 }
-const pick = id => { sel = sel===id?null:id; const z = D.zones.find(z=>z.id===id); if(z) setEtage(z.etage||'rdc'); if(location.hash!=='#plan') location.hash='plan'; render(); };
+const pick = id => { sel = sel===id?null:id; const z = D.zones.find(z=>z.id===id); if(z && ['rdc','1er'].includes(z.etage||'rdc')) setEtage(z.etage||'rdc'); if(location.hash!=='#plan') location.hash='plan'; render(); };
 { const sw = $('#sw'); let y0 = null, swiped = false;
  sw.addEventListener('pointerdown', e => { y0 = e.clientY; swiped = false; });
  sw.addEventListener('pointerup', e => { if(y0!==null && Math.abs(e.clientY-y0) > 15){ setEtage(e.clientY<y0?'1er':'rdc'); swiped = true; } y0 = null; });
