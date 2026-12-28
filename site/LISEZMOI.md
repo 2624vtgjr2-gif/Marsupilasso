@@ -10,6 +10,7 @@ Ouvrir `index.html` dans un navigateur pour le voir.
 | `drives.html` | **Espace membres** 🔒 : drive de cours + drive de campagne, ouverts avec le code de la liste |
 | `js/coffre.js`, `js/verrou.js`, `outils/coffre.html` | Chiffrement de l'espace membres (drives, dernier CR, annuaire) / page pour modifier contenu et code |
 | `automatisations/DernierCR.gs` | Appli web Apps Script : renvoie toujours vers le CR le plus récent du dossier Réunions |
+| `dons/` | **Cagnotte en direct** : écran à projeter + page téléphone avec le bouton Lydia. Les montants se saisissent dans la feuille Google indiquée dans `dons/donnees.js`. `dons/?demo` montre un exemple |
 | `js/config.js` | **Le seul fichier à remplir** : formulaire, Google Sheet, bloc chiffré de l'espace membres |
 | `css/style.css` | Charte provisoire jaune/violet (variables en tête du fichier) |
 | `automatisations/Code.gs` | Script Google Apps Script (mails, form, sheets) |
