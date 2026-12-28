@@ -1,11 +1,13 @@
-/* Aligné sur charte/variables.css (v1) — Charte provisoire Marsupil'asso : jaune + violet, taches noires façon pelage */
+/* Charte v2 — DA officielle de la liste (Canva ulti-L1) : crème + violet, bulles BD à contour noir, confettis */
+@import url("https://fonts.googleapis.com/css2?family=Lilita+One&family=Delius&family=Delius+Unicase:wght@400;700&display=swap");
 :root {
-  --jaune: #FFD21F;
-  --jaune-clair: #FFF3B0;
-  --violet: #5B2A86;
-  --violet-fonce: #36154f;
-  --noir: #1B1222;
-  --blanc: #FFFDF5;
+  --jaune: #ffda9e;       /* pêche de la DA */
+  --jaune-clair: #ffedaf; /* jaune pâle de la DA */
+  --violet: #9658bf;
+  --violet-fonce: #6e3a96; /* violet lisible en petit texte */
+  --noir: #1f1a24;
+  --blanc: #ffffff;
+  --creme: #ffebba;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
@@ -115,3 +117,53 @@ button { box-shadow: 4px 5px 0 #120a1a; }
 .missions li.fait { opacity: .7; }
 a.btn { text-align: center; text-decoration: none; box-sizing: border-box; box-shadow: 4px 5px 0 #120a1a; margin-bottom: 16px; }
 .victoire #heure { font: 700 26px Fredoka, system-ui, sans-serif; color: var(--violet); margin: 4px 0 10px; }
+
+
+/* ===== v2 : habillage DA de la liste (28/12) ===== */
+body {
+  font-family: Delius, system-ui, sans-serif;
+  background-color: var(--creme);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cg fill='%239658bf'%3E%3Crect x='18' y='22' width='26' height='10' rx='2' transform='rotate(-24 31 27)'/%3E%3Crect x='150' y='14' width='20' height='8' rx='2' transform='rotate(32 160 18)'/%3E%3Crect x='200' y='96' width='24' height='9' rx='2' transform='rotate(-12 212 100)'/%3E%3Crect x='84' y='128' width='18' height='7' rx='2' transform='rotate(48 93 131)'/%3E%3Crect x='22' y='190' width='22' height='9' rx='2' transform='rotate(14 33 194)'/%3E%3Crect x='160' y='198' width='28' height='10' rx='2' transform='rotate(-38 174 203)'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(120% 55% at 112% 28%, var(--jaune) 0 36%, transparent 36.5%),
+    radial-gradient(90% 40% at -22% 88%, var(--jaune) 0 40%, transparent 40.5%);
+  background-size: 240px 240px, 100% 100%, 100% 100%;
+  background-attachment: scroll, fixed, fixed;
+  color: var(--noir);
+}
+h1, h2, .big, button, .btn, .tag, .victoire #heure, .slots span { font-family: "Lilita One", system-ui, sans-serif; font-weight: 400; }
+header { color: var(--violet); }
+header .asso { font-family: "Delius Unicase", Delius, sans-serif; letter-spacing: .2em; opacity: 1; color: var(--violet); background: #fff; border: 2px solid var(--violet); display: inline-block; padding: 3px 12px; }
+header h1 { color: var(--violet); text-transform: uppercase; text-shadow: none; font-size: 36px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 120' preserveAspectRatio='none'%3E%3Cpath d='M20 30 L8 14 L40 22 L60 4 L80 20 L110 6 L130 18 L160 2 L180 18 L210 4 L232 18 L262 2 L282 18 L312 6 L330 20 L358 6 L370 24 L394 16 L384 40 L398 60 L382 78 L396 102 L366 96 L352 116 L330 100 L300 116 L280 100 L250 118 L230 102 L200 116 L180 100 L150 118 L130 100 L100 116 L80 100 L50 114 L36 96 L6 104 L18 80 L2 60 L18 42 Z' fill='%23ffffff' stroke='%231f1a24' stroke-width='3' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  padding: 22px 26px 24px; margin-top: 10px; }
+header .icone { filter: none; }
+
+.progress span { background: #fff; border: 2px solid var(--violet); }
+.progress span.done, .progress span.here { background: var(--violet); }
+.progress span.here { box-shadow: 0 0 0 4px rgba(150,88,191,.3); }
+
+/* cartes = bulles de BD blanches à contour noir fin */
+.card { background: #fff; border: 2px solid var(--noir); border-radius: 12px; box-shadow: none; overflow: visible; }
+.card::before { content: none; }
+.card::after { width: 18px; height: 18px; left: 24px; right: auto; top: auto; bottom: -11px; border-radius: 0 0 3px 0; opacity: 1;
+  background: #fff; border-right: 2px solid var(--noir); border-bottom: 2px solid var(--noir); transform: skewX(-28deg) rotate(45deg); }
+.card h2 { color: var(--violet); font-size: 22px; text-transform: uppercase; letter-spacing: .02em; }
+.card + .card, .card { margin-bottom: 22px; }
+.lettre { background: var(--violet); border: 2px solid var(--noir); color: #fff; }
+.lettre .big { color: var(--jaune-clair); text-shadow: 4px 4px 0 var(--violet-fonce); }
+.lettre small { color: #fff; }
+.lettre::after { background: var(--violet); }
+
+button, .btn { background: var(--violet); color: #fff; border: 2px solid var(--noir); border-radius: 999px; box-shadow: none; text-transform: uppercase; letter-spacing: .03em; }
+a.btn, button { box-shadow: none; }
+.indice-txt { color: var(--noir); }
+.collecte { color: var(--noir); }
+.collecte b { color: var(--violet); }
+footer { color: var(--violet-fonce); font-family: "Delius Unicase", Delius, sans-serif; }
+input[type=text] { border: 2px solid var(--noir); background: #fff; font-family: "Lilita One", system-ui, sans-serif; }
+.slots span { border-color: var(--violet); color: rgba(150,88,191,.4); }
+.slots span.ok { background: var(--violet); color: #fff; }
+.missions li { border-top-color: rgba(31,26,36,.2); }
+.missions li i { background: var(--jaune-clair); color: var(--violet-fonce); }
+.victoire #heure { color: var(--violet); }

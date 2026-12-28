@@ -1,20 +1,58 @@
-/* Charte Marsupil'asso v1 — variables à reprendre telles quelles (source : charte/tokens.json) */
-@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap");
+/* Charte Marsupil'asso v2 — DA officielle de la liste (Canva « ulti-L1 », 28/12).
+   Couleurs relevées sur le logo SVG et le Canva : violet #9658bf, crème #ffebba, jaune pâle #ffedaf, pêche #ffda9e.
+   Les noms de variables de la v1 sont gardés : les pages qui chargent ce fichier suivent seules. */
+@import url("https://fonts.googleapis.com/css2?family=Lilita+One&family=Delius&family=Delius+Unicase:wght@400;700&display=swap");
 :root {
-  --surface:#fffbef; --surface-raised:#ffffff; --ink:#241530; --ink-muted:#5e5068; --line:#e6dcc6;
-  --jaune:#ffd21f; --jaune-ombre:#ffb020; --jaune-soft:#fff3c4; --on-jaune:#241530;
-  --violet-vif:#7b3fbf; --violet:#5b2a86; --violet-deep:#36154f; --violet-soft:#ece2f7; --on-violet:#ffffff;
-  --liane-clair:#7ed957; --liane:#3fae5a; --liane-fonce:#1f5a3a;
-  --jungle:#2f7d4f; --alerte:#b3261e; --focus:#5b2a86;
-  --font-display:Fredoka,"Baloo 2",system-ui,sans-serif; --font-sans:Nunito,system-ui,sans-serif;
-  --space-1:4px; --space-2:8px; --space-3:16px; --space-4:24px; --space-5:40px; --space-6:64px; --trait:3px;
-  --radius-sm:8px; --radius-md:16px; --radius-lg:28px; --radius-pill:999px;
-  --shadow-bd:4px 5px 0 #36154f; --shadow-soft:0 8px 24px rgba(46,18,71,.12);
+  /* Couleurs de la DA */
+  --violet: #9658bf;        /* titres, aplats, confettis, lianes */
+  --creme: #ffebba;         /* fond principal */
+  --jaune-pale: #ffedaf;    /* bandeaux, cadres */
+  --peche: #ffda9e;         /* vagues de fond, surlignage */
+  --lilas: #bb8bbd;         /* accent rare */
+  --violet-vif: #9d4dce;    /* accent rare */
+  --trait-couleur: #1f1a24; /* contours des bulles BD */
+
+  /* Rôles (mêmes noms qu'en v1) */
+  --surface: var(--creme);
+  --surface-raised: #ffffff;           /* bulles */
+  --ink: #1f1a24;                      /* texte : 14:1 sur crème */
+  --ink-muted: #4a4252;                /* texte secondaire : 8:1 sur crème */
+  --line: #1f1a24;
+  --jaune: var(--peche);
+  --jaune-ombre: #f2c27a;              /* dérivé, ombre de la pêche */
+  --jaune-soft: var(--jaune-pale);
+  --on-jaune: #1f1a24;
+  --violet-deep: #6e3a96;              /* dérivé : violet lisible en petit texte (6,6:1 sur crème) */
+  --violet-soft: #ecdff5;              /* dérivé : teinte claire du violet */
+  --on-violet: #ffffff;                /* 4,7:1 sur violet, en gras */
+  --liane-clair: #bb8bbd; --liane: #9658bf; --liane-fonce: #6e3a96; /* lianes violettes, comme le Canva */
+  --jungle: #2f7d4f;                   /* succès (hors DA, usage fonctionnel) */
+  --alerte: #b3261e;                   /* erreur (hors DA, usage fonctionnel) */
+  --focus: #6e3a96;
+
+  /* Typographie (choix Google proches du Canva, à confirmer) */
+  --font-display: "Lilita One", "Arial Rounded MT Bold", system-ui, sans-serif;  /* gros titres violets */
+  --font-label: "Delius Unicase", "Delius", system-ui, sans-serif;               /* sous-titres espacés */
+  --font-sans: "Delius", "Comic Neue", system-ui, sans-serif;                    /* texte */
+
+  /* Formes */
+  --space-1:4px; --space-2:8px; --space-3:16px; --space-4:24px; --space-5:40px; --space-6:64px;
+  --trait: 2px;                        /* contour noir fin des bulles */
+  --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px; --radius-pill: 999px;
+  --shadow-bd: none;                   /* la DA est à plat : pas d'ombre portée */
+  --shadow-soft: 0 8px 24px rgba(31,26,36,.12);
+
+  /* Motifs de la DA en images intégrées */
+  --motif-confettis: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='%239658bf'%3E%3Crect x='18' y='22' width='26' height='10' rx='2' transform='rotate(-24 31 27)'/%3E%3Crect x='150' y='14' width='20' height='8' rx='2' transform='rotate(32 160 18)'/%3E%3Crect x='200' y='96' width='24' height='9' rx='2' transform='rotate(-12 212 100)'/%3E%3Crect x='84' y='128' width='18' height='7' rx='2' transform='rotate(48 93 131)'/%3E%3Crect x='22' y='190' width='22' height='9' rx='2' transform='rotate(14 33 194)'/%3E%3Crect x='160' y='198' width='28' height='10' rx='2' transform='rotate(-38 174 203)'/%3E%3C/g%3E%3C/svg%3E");
+  --motif-bulle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 120' preserveAspectRatio='none'%3E%3Cpath d='M20 30 L8 14 L40 22 L60 4 L80 20 L110 6 L130 18 L160 2 L180 18 L210 4 L232 18 L262 2 L282 18 L312 6 L330 20 L358 6 L370 24 L394 16 L384 40 L398 60 L382 78 L396 102 L366 96 L352 116 L330 100 L300 116 L280 100 L250 118 L230 102 L200 116 L180 100 L150 118 L130 100 L100 116 L80 100 L50 114 L36 96 L6 104 L18 80 L2 60 L18 42 Z' fill='%23ffffff' stroke='%231f1a24' stroke-width='3' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
 }
-/* Thème « soirée » pour les pages QR de l'événement */
-[data-theme="sombre"] {
-  --surface:#1c1027; --surface-raised:#2a1a3a; --ink:#fbf5e6; --ink-muted:#c9bcd6; --line:#3d2a50;
-  --jaune-soft:#3a2f12; --on-jaune:#1c1027; --violet-vif:#9b62dd; --violet:#c6a4ec; --violet-deep:#120a1a;
-  --violet-soft:#3a2154; --on-violet:#1c1027; --liane-fonce:#174a2f; --jungle:#6fd19a; --alerte:#ff8a80; --focus:#ffd21f;
-  --shadow-bd:4px 5px 0 #000000;
+/* Fond de page type DA : crème, grandes vagues pêche, confettis violets */
+.fond-da {
+  background-color: var(--creme);
+  background-image:
+    var(--motif-confettis),
+    radial-gradient(120% 60% at 110% 30%, var(--peche) 0 38%, transparent 38.5%),
+    radial-gradient(90% 40% at -20% 85%, var(--peche) 0 40%, transparent 40.5%);
+  background-size: 240px 240px, 100% 100%, 100% 100%;
+  background-attachment: scroll, fixed, fixed;
 }

@@ -1,7 +1,7 @@
 [hidden] { display: none !important; }
 /* ==========================================================
-   Charte graphique Marsupil'asso (v0, à valider)
-   Jaune = énergie / accueil, Violet = identité / sérieux
+   Charte graphique Marsupil'asso v2 : DA officielle de la liste (Canva ulti-L1)
+   Crème + violet, bulles de BD à contour noir, confettis et lianes violets
    ========================================================== */
 :root {
   /* Valeurs de la charte (charte/variables.css) avec repli si le fichier manque */
@@ -14,10 +14,11 @@
   --gris: var(--ink-muted, #6E6678);
   --rayon: var(--radius-lg, 18px);
   --ombre: var(--shadow-bd, 4px 5px 0 #36154F);
-  --titre: var(--font-display, "Fredoka", system-ui, sans-serif);
-  --texte: var(--font-sans, "Nunito", system-ui, sans-serif);
+  --titre: var(--font-display, "Lilita One", system-ui, sans-serif);
+  --texte: var(--font-sans, "Delius", system-ui, sans-serif);
+  --label: var(--font-label, "Delius Unicase", system-ui, sans-serif);
 }
-html { /* repli, plus faible que :root */ --jaune: #FFD21F; --violet: #5B2A86; }
+html { /* repli, plus faible que :root */ --jaune: #FFDA9E; --violet: #9658BF; }
 
 * { box-sizing: border-box; }
 html, body { margin: 0; }
@@ -271,3 +272,100 @@ button.secondaire { background: #fff; color: var(--violet); margin-top: 24px; pa
 .tuile.rouge { background: #F8D7D3; border-color: #8E1F17; box-shadow: 4px 5px 0 #8E1F17; color: #8E1F17; }
 .tuile.rouge .t { font-size: 1.4rem; }
 @media (min-width: 701px) { .tuiles { max-width: 640px; } }
+
+
+/* ==========================================================
+   v2 : habillage DA de la liste (28/12)
+   Fond crème à confettis, titres Lilita violets, bulles BD
+   blanches à contour noir fin, encadrés violets, rubans.
+   ========================================================== */
+body {
+  background-color: var(--surface, #ffebba);
+  background-image:
+    var(--motif-confettis, none),
+    radial-gradient(120% 55% at 112% 28%, var(--jaune, #ffda9e) 0 36%, transparent 36.5%),
+    radial-gradient(90% 40% at -22% 88%, var(--jaune, #ffda9e) 0 40%, transparent 40.5%);
+  background-size: 240px 240px, 100% 100%, 100% 100%;
+  background-attachment: scroll, fixed, fixed;
+  color: var(--noir);
+}
+a { color: var(--violet-fonce); }
+h1, h2, h3 { color: var(--violet); font-weight: 400; letter-spacing: .01em; }
+h1 { text-transform: uppercase; font-size: clamp(2rem, 7vw, 3rem); }
+h3 { font-family: var(--label); font-weight: 700; letter-spacing: .06em; color: var(--violet); }
+.chapeau, .carte p, .source, .vide { color: var(--gris); }
+
+/* En-tête : bandeau blanc « L'ENSCM vous présente » + nom dans une bulle explosion */
+.entete, .entete.taches {
+  background: transparent; border-bottom: 0; position: relative;
+}
+.entete::before {
+  content: "L'ENSCM vous présente"; display: block; text-align: center;
+  font-family: var(--label); letter-spacing: .25em; text-transform: uppercase; font-size: .78rem;
+  color: var(--violet); background: #fff; border-bottom: 2px solid var(--violet); padding: 6px 8px;
+}
+.logo {
+  font-family: var(--titre); font-weight: 400; text-transform: uppercase; letter-spacing: .02em;
+  color: var(--violet); font-size: 1.9rem; line-height: 1;
+  background: var(--motif-bulle, #fff) center / 100% 100% no-repeat; border: 0; border-radius: 0;
+  padding: 22px 34px 24px;
+}
+.logo span { color: var(--violet); }
+nav a { background: var(--violet); color: #fff; border: var(--trait, 2px) solid var(--line, #1f1a24); font-family: var(--label); font-weight: 700; }
+nav a:hover, nav a[aria-current="page"] { background: #fff; color: var(--violet); outline: 0; }
+
+/* Bulles de BD : cartes et tuiles */
+.carte, .tuile {
+  background: #fff; border: var(--trait, 2px) solid var(--line, #1f1a24); border-radius: var(--radius-md, 12px);
+  box-shadow: var(--ombre); position: relative;
+}
+.carte.jaune, .tuile.jaune { background: #fff; }
+.carte.violet { background: var(--violet-clair); }
+.tuile { color: var(--violet); }
+.tuile .t { font-family: var(--titre); font-weight: 400; text-transform: uppercase; font-size: 1.2rem; letter-spacing: .02em; }
+/* encadré violet façon « Mot de l'asso » */
+.tuile.violet { background: var(--violet); color: var(--jaune-clair); }
+/* Dernier CR : ruban pêche, la tuile la plus visible */
+.tuile.rouge { background: var(--jaune); color: var(--violet-fonce); border-color: var(--line, #1f1a24); box-shadow: var(--ombre); }
+.tuile.rouge .t { color: var(--violet-fonce); }
+/* petite pointe de bulle sur les tuiles blanches */
+.tuile.jaune::after, .carte:not(.violet)::after {
+  content: ""; position: absolute; left: 22px; bottom: -11px; width: 18px; height: 18px; background: inherit;
+  border-right: var(--trait, 2px) solid var(--line, #1f1a24); border-bottom: var(--trait, 2px) solid var(--line, #1f1a24);
+  transform: skewX(-28deg) rotate(45deg); border-radius: 0 0 3px 0;
+}
+.grille, .tuiles { row-gap: 22px; }
+.carte .lien { color: var(--violet-fonce); font-family: var(--label); font-weight: 700; }
+
+/* Rubans de section (h2) façon « TEAM KFET » */
+main h2 {
+  display: inline-block; font-size: 1.4rem; color: var(--jaune-clair); background: var(--violet);
+  padding: 4px 22px; margin: 22px 0 12px; font-style: italic; text-transform: uppercase;
+  clip-path: polygon(0 0, 100% 0, 94% 50%, 100% 100%, 0 100%, 6% 50%);
+}
+
+/* Formulaires, puces, onglets, badges */
+.outils input, .outils select, .verrou input { border: var(--trait, 2px) solid var(--line, #1f1a24); }
+.puces button { border: var(--trait, 2px) solid var(--line, #1f1a24); color: var(--violet-fonce); font-family: var(--label); font-weight: 700; }
+.puces button[aria-pressed="true"], .onglets button[aria-selected="true"] { background: var(--violet); color: #fff; }
+.onglets { background: #fff; border: var(--trait, 2px) solid var(--line, #1f1a24); }
+.onglets button { color: var(--violet-fonce); font-family: var(--label); font-weight: 700; }
+.badge { background: var(--violet); font-family: var(--label); }
+.slash { background: var(--jaune-clair); border-color: var(--line, #1f1a24); color: var(--violet-fonce); font-family: var(--label); }
+.avatar { background: var(--jaune-clair); border: 3px solid var(--violet); color: var(--violet); font-family: var(--titre); font-weight: 400; }
+.surnom { color: var(--violet); font-family: var(--label); }
+.verrou button, button.secondaire { border: var(--trait, 2px) solid var(--line, #1f1a24); font-family: var(--label); font-weight: 700; }
+button.secondaire { color: var(--violet-fonce); }
+.hypothese { border-left-color: var(--violet); background: var(--jaune-clair); }
+.hypothese strong { color: var(--violet-fonce); }
+
+/* Pied de page */
+footer { background: var(--violet); color: #fff; font-family: var(--label); border-top: var(--trait, 2px) solid var(--line, #1f1a24); }
+
+@media (max-width: 700px) {
+  .logo { font-size: 1.5rem; padding: 18px 28px 20px; }
+  nav { background: var(--violet); border-top: var(--trait, 2px) solid var(--line, #1f1a24); }
+  nav a { border: 0; background: transparent; color: #fff; }
+  nav a[aria-current="page"] { background: var(--jaune-clair); color: var(--violet-fonce); }
+  .outils { background: var(--surface, #ffebba); }
+}
