@@ -168,7 +168,7 @@ function afficher(d, enDirect){
   $('message').hidden = !d.message; $('message').textContent = d.message;
   const ok = /^https:\/\//i.test(d.lien);
   $('lien').hidden = !ok; $('attente').hidden = ok;
-  if(ok) $('lien').href = d.lien; else $('lien').removeAttribute('href');
+  if(ok){ $('lien').href = d.lien; $('lien').textContent = /lydia/i.test(d.lien) ? 'Je donne avec Lydia' : 'Je fais un don'; } else $('lien').removeAttribute('href');
 }
 
 function etat(texte){ $('etat').hidden = !texte; $('etat').textContent = texte || ''; }
