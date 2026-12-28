@@ -1,7 +1,7 @@
 /* =====================================================================
    ESPACE QR CODE · DONNÉES À MODIFIER
    Tout le contenu de la page est ici. Pas besoin de toucher index.html.
-   (Programme v3 du 15/12. « mystere » = nom affiché avant le début, le vrai titre se révèle à l'heure dite ;
+   (Programme v4 du 28/12, plan décidé par la liste. « mystere » = nom affiché avant le début, le vrai titre se révèle à l'heure dite ;
     lieuVisible: true garde le lieu visible pendant le mystère.)
    ===================================================================== */
 window.MARSU = {
@@ -36,23 +36,23 @@ window.MARSU = {
   /* PLANNING FIXE : le programme officiel annoncé à l'avance.
      "id" sert à le modifier depuis le planning évolutif. */
   fixe: [
-    { id: "chasse",     debut: "18:00", fin: "21:30", titre: "L'Expédition Palombie",      zone: "hall",      desc: "La chasse au trésor de la soirée : scanne l'affiche du Hall, réussis les défis, trouve les QR cachés et récolte les 10 lettres du mot secret. Les plus rapides auront une surprise à la finale." },
-    { id: "gonflables", debut: "18:00", fin: "21:15", titre: "L'Arène du Jaguar",          zone: "allee",     desc: "Le Jaguar mécanique, la Liane folle et le Choc des Marsus." },
+    { id: "chasse",     debut: "18:00", fin: "21:30", titre: "L'Expédition Palombie",      zone: "hall",      desc: "La chasse au trésor de la soirée : scanne l'affiche du Hall, réussis les défis, trouve les QR cachés à l'étage et récolte les 10 lettres du mot secret. Les plus rapides cassent les piñatas à la finale." },
+    { id: "gonflables", debut: "18:00", fin: "21:00", titre: "L'Arène du Jaguar",          zone: "allee",     desc: "Le taureau mécanique et la balayette radioactive. Tiens le plus longtemps possible !" },
     { id: "slackline",  debut: "18:00", fin: "21:30", titre: "La Liane de Palombie",       zone: "allee",     desc: "Traverse la slackline avec l'œuf de Marsupilami dans une cuillère." },
-    { id: "tatouage",   debut: "18:00", fin: "21:30", titre: "Les Tatouages de la tribu",  zone: "allee",     desc: "Tatouages et paillettes fluo aux couleurs de la Palombie." },
-    { id: "creatif",    debut: "18:00", fin: "21:30", titre: "L'Atelier des explorateurs", zone: "kfet",      desc: "Ajoute ta case à la grande fresque BD « Le Marsupilami en Palombie », ou fabrique ton bracelet de perles. La fresque sera dévoilée à la finale." },
-    { id: "photobooth", debut: "18:00", fin: "21:30", titre: "Le Marsu-Maton",             zone: "hall",      desc: "Passe ta tête dans le Marsupilami. La Houba Cam se promène aussi dans l'école : si elle passe près de toi…" },
-    { id: "cine",       debut: "18:00", fin: "21:30", titre: "Ciné Palombie",              zone: "mousseron", desc: "Dessins animés en continu pour souffler un peu. Ouvre bien l'œil…" },
+    { id: "tatouage",   debut: "18:00", fin: "21:30", titre: "Les Tatouages de la tribu",  zone: "kfet",      desc: "Tatouages et paillettes fluo aux couleurs de la Palombie." },
+    { id: "creatif",    debut: "18:00", fin: "21:30", titre: "L'Atelier BD des explorateurs", zone: "kfet",   desc: "Dessine ta case de la grande BD « Le Marsupilami en Palombie »." },
+    { id: "pots",       debut: "18:00", fin: "21:30", titre: "Le Jardin de Palombie",      zone: "kfet",      desc: "Décore ton pot de terre, plante ta graine et repars avec ton bout de Palombie." },
+    { id: "photobooth", debut: "18:00", fin: "21:30", titre: "Le Marsu-Maton",             zone: "hall",      desc: "Le photobooth de la Palombie. La Houba Cam se promène aussi dans l'école : si elle passe près de toi…" },
+    { id: "doublage",   debut: "18:00", fin: "21:30", titre: "Les Voix de la Palombie",    zone: "mousseron", desc: "Double une scène de dessin animé avec tes potes, en rythme avec l'image." },
     { id: "gages",      debut: "18:30", fin: "21:30", titre: "Les Gages de la tribu",      zone: "allee",     mystere: "Une rumeur à la File du Festin…", teaser: "Il paraît qu'on pourra bientôt envoyer ses potes en mission. Révélation à 18h30.", lieuVisible: true,
-      desc: "1 € pour envoyer un pote sur le Jaguar mécanique, à la Houba Cam ou sur la scène d'In ze Boîte. 2 € pour racheter son gage. Tout l'argent va à l'association soutenue ce soir." },
-    { id: "inzeboite",  debut: "18:30", fin: "21:30", titre: "In ze Boîte, édition Palombie", zone: "godechot", desc: "Le jeu télé en équipes : quiz dans Godechot, puis l'équipe gagnante guide au talkie-walkie son candidat, les yeux bandés, dans un parcours d'obstacles à l'étage, en direct sur l'écran. Une partie toutes les 30 à 40 min, pause pendant le Carnaval." },
-    { id: "repas",      debut: "19:00", fin: "20:45", titre: "Le Festin du Jaguar",        zone: "allee",     desc: "Fajitas poulet ou végé (falafels), banana bread, cookies colorés. À boire : le Marsu tacheté et la Potion de Palombie. Mimes, Time's Up et apéro dans la File du Festin." },
-    { id: "defile",     debut: "20:05", fin: "20:15", titre: "Le défilé du Carnaval",      zone: "allee",     mystere: "??? Tendez l'oreille", teaser: "Vers 20h, quelque chose va traverser l'école. Restez près de l'Allée…",
-      desc: "Suis les tambours de la tribu de l'Allée jusqu'au Hall : le Carnaval commence !" },
-    { id: "spectacle",  debut: "20:15", fin: "21:00", titre: "Le Carnaval de Palombie",    zone: "hall",      mystere: "Un spectacle venu de très loin", teaser: "20h15 dans le Hall. On ne vous dit rien de plus…", lieuVisible: true,
-      desc: "Passion Samba : danseuses et capoeiriste en costume, show puis initiation pour tout le monde !" },
-    { id: "finale",     debut: "21:30", fin: "21:45", titre: "Le Grand Houba final",       zone: "hall",      mystere: "Le Grand Houba final", teaser: "Tout le monde dans le Hall à 21h30. Ceux qui ont ouvert le coffre auront un avantage…", lieuVisible: true,
-      desc: "Houba Cam en direct, fresque dévoilée, piñatas pour les 3 premiers coffres ouverts, tirage des lots et total des dons. Puis on range tous ensemble et départ pour l'after à 22h." }
+      desc: "1 € pour envoyer un pote en mission (taureau mécanique, Houba Cam, scène d'In ze Boîte…). 2 € pour racheter son gage. Tout l'argent va à l'association soutenue ce soir." },
+    { id: "inzeboite",  debut: "18:30", fin: "21:30", titre: "In ze Boîte, édition Palombie", zone: "godechot", desc: "Le jeu télé en équipes : quiz dans Godechot, puis l'équipe gagnante guide au talkie-walkie son candidat, les yeux bandés, dans un parcours d'obstacles en Sorolla, en direct sur l'écran." },
+    { id: "parcours",   debut: "18:30", fin: "21:30", titre: "Le parcours à l'aveugle d'In ze Boîte", zone: "sorolla", desc: "La deuxième manche d'In ze Boîte : le candidat avance les yeux bandés, guidé à distance par son équipe depuis Godechot." },
+    { id: "repas",      debut: "19:00", fin: "20:45", titre: "Le Festin du Jaguar",        zone: "allee",     desc: "Fajitas poulet ou falafels avec sauces maison, banana bread, cookies colorés. À boire : le Marsu tacheté (Passoa et jus d'orange) et la Potion de Palombie (virgin mojito)." },
+    { id: "spectacle",  debut: "20:00", fin: "21:30", titre: "Le Carnaval de Palombie",    zone: "hall",      mystere: "Un spectacle venu de très loin", teaser: "20h dans le Hall. On ne vous dit rien de plus…", lieuVisible: true,
+      desc: "Spectacle de danse, puis initiation pour tout le monde (avec une pause au milieu)." },
+    { id: "finale",     debut: "21:30", fin: "21:45", titre: "Le Grand Houba final",       zone: "kfet",      mystere: "Le Grand Houba final", teaser: "Tout le monde à la Kfet à 21h30. Ceux qui ont ouvert le coffre auront un avantage…", lieuVisible: true,
+      desc: "Piñatas pour les 3 premiers coffres ouverts, tirage des lots, Houba Cam et total des dons. Puis on range et départ pour l'after à 22h." }
   ],
 
   /* PLANNING ÉVOLUTIF : ajoute une ligne à chaque changement pendant l'événement.
@@ -68,11 +68,12 @@ window.MARSU = {
        Le jour J, ajoute les vraies annonces ici ou dans le Google Sheet. */
     { heure: "18:00", type: "info",   texte: "L'Expédition Palombie est ouverte ! Scanne l'affiche du Hall pour commencer.", zone: "hall" },
     { heure: "18:30", type: "info",   texte: "Révélation : les Gages de la tribu sont ouverts. Envoie tes potes en mission pour la bonne cause !", zone: "allee" },
-    { heure: "18:45", type: "info",   texte: "Indice : trois QR sont cachés dans l'école. L'un d'eux ne se montre que quelques secondes…" },
+    { heure: "18:45", type: "info",   texte: "Indice : deux QR sont cachés à l'étage. Ouvre l'œil…" },
     { heure: "19:00", type: "info",   texte: "Le Festin du Jaguar est servi !", zone: "allee" },
-    { heure: "19:55", type: "urgent", texte: "Tendez l'oreille… quelque chose approche de l'Allée.", zone: "allee" },
+    { heure: "19:50", type: "urgent", texte: "Dans 10 minutes, quelque chose de spécial dans le Hall…", zone: "hall" },
     { heure: "20:30", type: "info",   texte: "Le Festin ferme dans 15 minutes : dernières fajitas !", zone: "allee" },
-    { heure: "21:20", type: "urgent", texte: "Les stands ferment dans 10 minutes. Tout le monde au Hall à 21h30 pour le Grand Houba final !", zone: "hall" },
+    { heure: "21:00", type: "info",   texte: "L'Arène du Jaguar ferme. Les autres stands restent ouverts jusqu'à 21h30.", zone: "allee" },
+    { heure: "21:20", type: "urgent", texte: "Les stands ferment dans 10 minutes. Tout le monde à la Kfet à 21h30 pour le Grand Houba final !", zone: "kfet" },
     { heure: "21:45", type: "info",   texte: "Merci la tribu ! On range tous ensemble, puis direction l'after." }
   ]
 };

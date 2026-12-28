@@ -21,11 +21,11 @@
     <small id="compte"></small></div>
   <div class="card"><h2>Les missions</h2><ul class="missions" id="missions"></ul></div>
   <a class="btn" href="final-bced80.html">💰 Ouvrir le coffre</a>
-  <footer>Chasse au trésor de la Marsupil'asso · finale à 21h30 dans le Hall</footer>
+  <footer>Chasse au trésor de la Marsupil'asso · finale à 21h30 dans la Kfet</footer>
 </div>
 <script>
 const KEY = "marsu-chasse-v3", N = 10;
-const M = [{"nom": "L'arène du Jaguar", "lieu": "Allée des molécules", "icone": "🐂"}, {"nom": "La liane de Palombie", "lieu": "Allée des molécules", "icone": "🥚"}, {"nom": "Les tatouages de la tribu", "lieu": "Allée des molécules, près de la file", "icone": "✨"}, {"nom": "La file du Festin", "lieu": "File du repas", "icone": "🌮"}, {"nom": "In ze Boîte, édition Palombie", "lieu": "Godechot", "icone": "📦"}, {"nom": "L'atelier des explorateurs", "lieu": "Kfet", "icone": "🎨"}, {"nom": "Le Marsu-Maton", "lieu": "Hall (QR collé dans le photobooth)", "icone": "📸"}, {"nom": "La grille du sorcier", "lieu": "Sorolla (QR caché)", "icone": "🔢"}, {"nom": "Le ciné Palombie", "lieu": "Mousseron (QR caché)", "icone": "🎬"}, {"nom": "Le code de Turing", "lieu": "Turing (QR caché)", "icone": "💾"}];
+const M = [{"nom": "L'arène du Jaguar", "lieu": "Dehors (Allée des molécules)", "icone": "🐂"}, {"nom": "La liane de Palombie", "lieu": "Allée des molécules", "icone": "🥚"}, {"nom": "Les tatouages de la tribu", "lieu": "Kfet", "icone": "✨"}, {"nom": "Le jardin de Palombie", "lieu": "Kfet", "icone": "🪴"}, {"nom": "In ze Boîte, édition Palombie", "lieu": "Godechot", "icone": "📦"}, {"nom": "L'atelier BD des explorateurs", "lieu": "Kfet", "icone": "🎨"}, {"nom": "Le Marsu-Maton", "lieu": "Hall (QR collé dans le photobooth)", "icone": "📸"}, {"nom": "La grille du sorcier", "lieu": "Bausch (QR caché)", "icone": "🔢"}, {"nom": "Les voix de la Palombie", "lieu": "Mousseron", "icone": "🎙️"}, {"nom": "Le code de Turing", "lieu": "Turing (QR caché)", "icone": "💾"}];
 const st = JSON.parse(localStorage.getItem(KEY) || "{}");
 const garde = (i, l) => { st[i] = l; localStorage.setItem(KEY, JSON.stringify(st)); dessine(); };
 const dec = s => atob(s).split("").reverse().join("");
