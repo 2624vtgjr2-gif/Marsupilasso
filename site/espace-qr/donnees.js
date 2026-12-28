@@ -24,7 +24,7 @@ window.MARSU = {
     { id: "kfet",      nom: "Kfet",                etage: "rdc", x: 152, y: 12,  w: 64,  h: 180 },
     { id: "godechot",  nom: "Godechot",            etage: "rdc", x: 226, y: 12,  w: 62,  h: 180 },
     { id: "hall",      nom: "Hall",                etage: "rdc", x: 152, y: 202, w: 136, h: 76  },
-    { id: "mousseron", nom: "Mousseron",           etage: "rdc", x: 166, y: 288, w: 122, h: 80  },
+    { id: "mousseron", nom: "Mousseron",           etage: "rdc", x: 152, y: 288, w: 136, h: 80  },
     { id: "bausch",    nom: "Bausch",              etage: "1er", x: 12,  y: 12,  w: 58,  h: 356 },
     { id: "sorolla",   nom: "Sorolla",             etage: "1er", x: 82,  y: 12,  w: 86,  h: 356 },
     { id: "turner",    nom: "Turner",              etage: "1er", x: 180, y: 12,  w: 50,  h: 356 },
