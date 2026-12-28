@@ -369,3 +369,6 @@ footer { background: var(--violet); color: #fff; font-family: var(--label); bord
   nav a[aria-current="page"] { background: var(--jaune-clair); color: var(--violet-fonce); }
   .outils { background: var(--surface, #ffebba); }
 }
+
+/* Lisibilité : halo couleur du fond autour du texte posé directement sur le fond à confettis */
+main > h1, main > p, .chapeau, .hint, .sim, header h1 { text-shadow: 0 0 3px var(--surface, #ffebba), 0 0 6px var(--surface, #ffebba), 0 0 10px var(--surface, #ffebba); }
