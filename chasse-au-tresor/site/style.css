@@ -170,3 +170,31 @@ input[type=text] { border: 2px solid var(--noir); background: #fff; font-family:
 
 /* Lisibilité sur le fond à confettis */
 .collecte, footer, .indice-txt { text-shadow: 0 0 3px #ffebba, 0 0 8px #ffebba; }
+
+/* ===== v2.1 : jungle et queues de marsu (motifs du gobelet de la liste) ===== */
+body { position: relative; }
+body::before, body::after {
+  content: ""; position: absolute; top: 0; z-index: 0; pointer-events: none; width: 40px; height: 120px; background: var(--violet);
+  -webkit-mask: url(../../charte/motifs/liane.png) top center / contain no-repeat; mask: url(../../charte/motifs/liane.png) top center / contain no-repeat;
+}
+body::before { left: 4px; }
+body::after { right: 4px; height: 100px; transform: scaleX(-1); }
+.wrap { position: relative; z-index: 1; }
+header h1 { position: relative; }
+header h1::before, header h1::after {
+  content: ""; position: absolute; width: 26px; height: 22px; background: var(--violet); pointer-events: none;
+  -webkit-mask: url(../../charte/motifs/papillon.png) center / contain no-repeat; mask: url(../../charte/motifs/papillon.png) center / contain no-repeat;
+}
+header h1::before { left: -6px; top: -14px; transform: rotate(-18deg); }
+header h1::after { right: -4px; bottom: -12px; transform: rotate(14deg) scale(.8); }
+footer { position: relative; padding-top: 78px; margin-left: -16px; margin-right: -16px; }
+footer::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 72px; background: var(--violet);
+  -webkit-mask: url(../../charte/motifs/jungle.png) bottom left / auto 72px repeat-x; mask: url(../../charte/motifs/jungle.png) bottom left / auto 72px repeat-x;
+}
+/* queue de marsu sous la carte du mot secret */
+.slots-card::before {
+  content: ""; position: absolute; right: 10px; bottom: 8px; width: 40px; height: 44px; background: var(--violet); opacity: .9;
+  -webkit-mask: url(../../charte/motifs/queue.svg) center / contain no-repeat; mask: url(../../charte/motifs/queue.svg) center / contain no-repeat;
+}
+footer { background: linear-gradient(transparent 71px, var(--violet) 71px); color: var(--creme); padding-bottom: 28px; margin-bottom: -40px; text-shadow: none; }
