@@ -1,5 +1,5 @@
 /* Charte v2 — DA officielle de la liste (Canva ulti-L1) : crème + violet, bulles BD à contour noir, confettis */
-@import url("https://fonts.googleapis.com/css2?family=Lilita+One&family=Delius&family=Delius+Unicase:wght@400;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Delius&family=Delius+Unicase:wght@400;700&display=swap");
 :root {
   --jaune: #ffda9e;       /* pêche de la DA */
   --jaune-clair: #ffedaf; /* jaune pâle de la DA */
@@ -131,7 +131,7 @@ body {
   background-attachment: scroll, fixed, fixed;
   color: var(--noir);
 }
-h1, h2, .big, button, .btn, .tag, .victoire #heure, .slots span { font-family: "Lilita One", system-ui, sans-serif; font-weight: 400; }
+h1, h2, .big, button, .btn, .tag, .victoire #heure, .slots span { font-family: "Luckiest Guy", system-ui, sans-serif; font-weight: 400; }
 header { color: var(--violet); }
 header .asso { font-family: "Delius Unicase", Delius, sans-serif; letter-spacing: .2em; opacity: 1; color: var(--violet); background: #fff; border: 2px solid var(--violet); display: inline-block; padding: 3px 12px; }
 header h1 { color: var(--violet); text-transform: uppercase; text-shadow: none; font-size: 36px;
@@ -161,7 +161,7 @@ a.btn, button { box-shadow: none; }
 .collecte { color: var(--noir); }
 .collecte b { color: var(--violet); }
 footer { color: var(--violet-fonce); font-family: "Delius Unicase", Delius, sans-serif; }
-input[type=text] { border: 2px solid var(--noir); background: #fff; font-family: "Lilita One", system-ui, sans-serif; }
+input[type=text] { border: 2px solid var(--noir); background: #fff; font-family: "Luckiest Guy", system-ui, sans-serif; }
 .slots span { border-color: var(--violet); color: rgba(150,88,191,.4); }
 .slots span.ok { background: var(--violet); color: #fff; }
 .missions li { border-top-color: rgba(31,26,36,.2); }

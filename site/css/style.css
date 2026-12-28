@@ -14,7 +14,7 @@
   --gris: var(--ink-muted, #6E6678);
   --rayon: var(--radius-lg, 18px);
   --ombre: var(--shadow-bd, 4px 5px 0 #36154F);
-  --titre: var(--font-display, "Lilita One", system-ui, sans-serif);
+  --titre: var(--font-display, "Luckiest Guy", system-ui, sans-serif);
   --texte: var(--font-sans, "Delius", system-ui, sans-serif);
   --label: var(--font-label, "Delius Unicase", system-ui, sans-serif);
 }
@@ -276,7 +276,7 @@ button.secondaire { background: #fff; color: var(--violet); margin-top: 24px; pa
 
 /* ==========================================================
    v2 : habillage DA de la liste (28/12)
-   Fond crème à confettis, titres Lilita violets, bulles BD
+   Fond crème à confettis, titres Luckiest Guy violets, bulles BD
    blanches à contour noir fin, encadrés violets, rubans.
    ========================================================== */
 body {

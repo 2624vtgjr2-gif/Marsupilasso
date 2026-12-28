@@ -1,7 +1,7 @@
 /* Charte Marsupil'asso v2 — DA officielle de la liste (Canva « ulti-L1 », 28/12).
    Couleurs relevées sur le logo SVG et le Canva : violet #9658bf, crème #ffebba, jaune pâle #ffedaf, pêche #ffda9e.
    Les noms de variables de la v1 sont gardés : les pages qui chargent ce fichier suivent seules. */
-@import url("https://fonts.googleapis.com/css2?family=Lilita+One&family=Delius&family=Delius+Unicase:wght@400;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Delius&family=Delius+Unicase:wght@400;700&display=swap");
 :root {
   /* Couleurs de la DA */
   --violet: #9658bf;        /* titres, aplats, confettis, lianes */
@@ -31,7 +31,7 @@
   --focus: #6e3a96;
 
   /* Typographie (choix Google proches du Canva, à confirmer) */
-  --font-display: "Lilita One", "Arial Rounded MT Bold", system-ui, sans-serif;  /* gros titres violets */
+  --font-display: "Luckiest Guy", "Arial Rounded MT Bold", system-ui, sans-serif;  /* gros titres violets */
   --font-label: "Delius Unicase", "Delius", system-ui, sans-serif;               /* sous-titres espacés */
   --font-sans: "Delius", "Comic Neue", system-ui, sans-serif;                    /* texte */
 
